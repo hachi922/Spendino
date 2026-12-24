@@ -296,6 +296,7 @@ function openForm(title,fields,onSave,onDelete){
 }
 
 /* ---------- 固定費タブ ---------- */
+const FC_CATS=["通信費","サブスク","保険・金融","貯金","その他"];
 function getCollapsed(){try{return JSON.parse(localStorage.getItem("spendino_fc_closed")||"[]");}catch(e){return[];}}
 function setCollapsed(a){try{localStorage.setItem("spendino_fc_closed",JSON.stringify(a));}catch(e){}}
 function renderFixed(){
@@ -304,10 +305,8 @@ function renderFixed(){
   const unpaid=list.filter(f=>!f.paid), paid=list.filter(f=>f.paid);
   const nextKey=addMonthsKey(fcPeriod,1), nextEmpty=fixedOfPeriod(nextKey).length===0;
   /* カテゴリ分け：最初に出てきた順。未分類は最後 */
-  const catOf=f=>(f.category||"").trim();
-  const cats=[]; list.forEach(f=>{const c=catOf(f); if(c&&!cats.includes(c)) cats.push(c);});
-  const hasCats=cats.length>0, groups=[...cats];
-  if(hasCats&&list.some(f=>!catOf(f))) groups.push("");
+  const catOf=f=>FC_CATS.includes(f.category)?f.category:"その他";
+  const groups=FC_CATS.filter(c=>list.some(f=>catOf(f)===c)), hasCats=groups.length>0;
   const collapsed=getCollapsed();
   const row=f=>
     '<div class="item'+(f.paid?" paid":"")+'">'+
@@ -332,7 +331,7 @@ function renderFixed(){
       :groups.map((c,gi)=>{
         const mem=list.filter(f=>catOf(f)===c), un=mem.filter(f=>!f.paid), pd=mem.filter(f=>f.paid);
         const sum=un.reduce((t,f)=>t+num(f.amount),0), closed=collapsed.includes(c);
-        return '<button class="grp" data-gi="'+gi+'"><span>'+(closed?"▶ ":"▼ ")+esc(c||"未分類")+
+        return '<button class="grp" data-gi="'+gi+'"><span>'+(closed?"▶ ":"▼ ")+esc(c)+
           '<span class="gs">'+mem.length+'件</span></span>'+
           (un.length?'<span class="gv">未払い '+yen(sum)+"</span>":'<span class="gv zero">✓ 全部支払い済み</span>')+"</button>"+
           (closed?"":un.map(row).join("")+pd.map(row).join(""));
@@ -379,13 +378,13 @@ function renderFixed(){
 }
 function editFixed(f){
   const isNew=!f; f=f||{name:"",amount:"",memo:"",category:"",purposeAccountId:""};
-  const catList=[...new Set(state.fixedCosts.map(x=>(x.category||"").trim()).filter(Boolean))];
+
   const purposeOpts=[{v:"",t:"（なし）"},...state.accounts.filter(a=>a.kind==="purpose")
     .map(a=>({v:a.id,t:a.name}))];
   openForm(isNew?"固定費を追加":"固定費を編集",[
     {key:"name",label:"項目名",value:f.name,ph:"家賃、電気代など"},
     {key:"amount",label:"金額（円）",type:"number",value:f.amount},
-    {key:"category",label:"カテゴリ（任意・同じ名前でまとまるよ）",value:f.category||"",ph:"住まい、通信、保険など",list:catList},
+    {key:"category",label:"カテゴリ",type:"select",options:FC_CATS.map(c=>({v:c,t:c})),value:FC_CATS.includes(f.category)?f.category:"その他"},
     {key:"memo",label:"メモ",value:f.memo||""},
     {key:"purposeAccountId",label:"支払い済みにしたら足す目的別口座（任意）",type:"select",
      options:purposeOpts,value:f.purposeAccountId||""}

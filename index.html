@@ -91,6 +91,7 @@ a{color:#ffa07a}
     <div class="big-ic">👛</div>
     <p>Googleログインすると、スマホとパソコンで<br>同じ家計データを同期して使えるよ。</p>
     <div id="gisBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+    <button id="btnSelectAccount" class="btn" style="margin-top:14px">別のアカウントを選んでログイン</button>
     <p class="mut" style="margin-top:16px">家計データは自分のFirestoreにだけ保存され、<br>このページ（GitHub）には含まれません。</p>
   </div>
   <div id="appView" class="hide">
@@ -211,6 +212,20 @@ function mutate(fn){ fn(); render(); save(); }
   google.accounts.id.renderButton($("gisBtn"),{theme:"outline",size:"large",text:"signin_with",locale:"ja",width:280});
 })();
 /* ホーム画面アイコンはmanifestでSafari起動にし、GISログインを通す（standaloneはorigin_mismatchになる） */
+/* アカウント選択を強制する予備ボタン（違うアカウントで入ろうとするとき用） */
+$("btnSelectAccount").onclick=()=>{
+  if(!window.google||!google.accounts||!google.accounts.oauth2){toast("読み込み中…少し待ってからもう一度押してね");return;}
+  const client=google.accounts.oauth2.initTokenClient({
+    client_id:"678099181033-ds9oetiijscq0vcoq4q5id3oc6jsc7c0.apps.googleusercontent.com",
+    scope:"openid email profile",
+    prompt:"select_account",
+    callback:r=>{
+      if(r.error){toast("ログインできなかった: "+r.error);return;}
+      const cred=firebase.auth.GoogleAuthProvider.credential(null,r.access_token);
+      auth.signInWithCredential(cred).catch(e=>toast("ログインできなかった: "+e.message));
+    }});
+  client.requestAccessToken();
+};
 auth.onAuthStateChanged(u=>{
   user=u; if(unsub){unsub();unsub=null;}
   $("loginView").classList.toggle("hide",!!u);

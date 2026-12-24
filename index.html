@@ -58,6 +58,10 @@ summary{cursor:pointer;color:var(--mut);font-size:14px;padding:4px 0;min-height:
 .grp{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border-radius:9px;min-height:32px;padding:4px 10px;background:var(--card2);margin-top:8px;font-weight:bold;font-size:14px;text-align:left}
 .grp .gs{font-weight:normal;font-size:12px;color:var(--mut);margin-left:6px}
 .grp .gv{white-space:nowrap}.grp .gv.zero{color:var(--green);font-weight:normal;font-size:12px}
+.dh{flex:none;touch-action:none;cursor:grab;padding:0 6px;min-height:34px;min-width:30px;font-size:18px;line-height:1;background:none;border:none;color:var(--mut);user-select:none;-webkit-user-select:none}
+.item.dragging{opacity:.35}.item.db{box-shadow:0 -2px 0 var(--acc)}.item.da{box-shadow:0 2px 0 var(--acc)}
+.grp.dt{outline:2px solid var(--acc)}
+#dragghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;background:var(--card2);border:1px solid var(--acc);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .stale{color:#ffb84d;font-size:13px;font-weight:bold}
 .chip{display:inline-block;font-size:13px;background:var(--chipbg);border-radius:999px;padding:1px 8px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -309,13 +313,12 @@ function renderFixed(){
   const groups=FC_CATS.filter(c=>list.some(f=>catOf(f)===c)), hasCats=groups.length>0;
   const collapsed=getCollapsed();
   const row=f=>
-    '<div class="item'+(f.paid?" paid":"")+'">'+
+    '<div class="item'+(f.paid?" paid":"")+'" data-fid="'+esc(f.id)+'">'+
     '<button class="check'+(f.paid?" on":"")+'" data-act="toggle" data-id="'+esc(f.id)+'" aria-label="支払い済み切替">✓</button>'+
     '<div class="main"><div class="name">'+esc(f.name)+'</div>'+
     (f.memo?'<div class="meta">'+esc(f.memo)+"</div>":"")+"</div>"+
     '<div class="amt">'+yen(f.amount)+"</div>"+
-    '<div class="move"><button data-act="up" data-id="'+esc(f.id)+'">▲</button>'+
-    '<button data-act="down" data-id="'+esc(f.id)+'">▼</button></div>'+
+    '<button class="dh" data-drag="'+esc(f.id)+'" aria-label="ドラッグで並べ替え">⠿</button>'+
     '<button class="small" data-act="edit" data-id="'+esc(f.id)+'">編集</button></div>';
   $("tab-fixed").innerHTML=
     '<div class="navrow"><button class="iconbtn" id="fcPrev">◀</button>'+
@@ -343,6 +346,9 @@ function renderFixed(){
   $("fcPrev").onclick=()=>{fcPeriod=addMonthsKey(fcPeriod,-1);render();};
   $("fcNext").onclick=()=>{fcPeriod=addMonthsKey(fcPeriod,1);render();};
   $("fcAdd").onclick=()=>editFixed(null);
+  $("tab-fixed").querySelectorAll("[data-drag]").forEach(b=>b.addEventListener("pointerdown",e=>{
+    if(e.button>0) return; startDrag(e,b.dataset.drag,groups);
+  }));
   $("tab-fixed").querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>{
     const c=groups[+b.dataset.gi], cur=getCollapsed();
     setCollapsed(cur.includes(c)?cur.filter(x=>x!==c):[...cur,c]); render();
@@ -367,14 +373,53 @@ function renderFixed(){
       }
       return;
     }
-    /* ▲▼ 並び替え（同じ支払い状態の中で入れ替え） */
-    const sibs=fixedOfPeriod(fcPeriod).filter(x=>!!x.paid===!!f.paid&&catOf(x)===catOf(f));
-    const i=sibs.indexOf(f), j=act==="up"?i-1:i+1;
-    if(j<0||j>=sibs.length) return;
-    /* 削除や追加で番号が重なっていても動くよう、まず並び順どおりに振り直してから入れ替える */
-    mutate(()=>{fixedOfPeriod(fcPeriod).forEach((x,k)=>{x.sortOrder=k;});
-      const t=sibs[i].sortOrder;sibs[i].sortOrder=sibs[j].sortOrder;sibs[j].sortOrder=t;});
   });
+}
+/* ドラッグ移動：targetが項目ならその前/後ろ、グループの帯ならそのグループの先頭に入れる */
+function moveFixed(id,tFid,tGroup,after){
+  const list=fixedOfPeriod(fcPeriod), f=list.find(x=>x.id===id); if(!f) return false;
+  const catOf=x=>FC_CATS.includes(x.category)?x.category:"その他";
+  const others=list.filter(x=>x!==f); let cat,idx;
+  if(tFid){
+    const t=others.find(x=>x.id===tFid); if(!t) return false;
+    cat=catOf(t); idx=others.indexOf(t)+(after?1:0);
+  }else{
+    cat=tGroup; const first=others.find(x=>catOf(x)===cat);
+    idx=first?others.indexOf(first):others.length;
+  }
+  mutate(()=>{f.category=cat; others.splice(idx,0,f); others.forEach((x,k)=>{x.sortOrder=k;});});
+  return true;
+}
+function startDrag(ev,id,groups){
+  const src=ev.target.closest(".item"); if(!src) return;
+  ev.preventDefault();
+  const r=src.getBoundingClientRect(), ghost=src.cloneNode(true);
+  ghost.id="dragghost"; ghost.style.width=r.width+"px"; ghost.style.left=r.left+"px"; ghost.style.top=r.top+"px";
+  document.body.appendChild(ghost); src.classList.add("dragging");
+  const oy=ev.clientY-r.top; let tgt=null, lastY=ev.clientY, timer=null;
+  const clear=()=>document.querySelectorAll(".db,.da,.dt").forEach(e=>e.classList.remove("db","da","dt"));
+  const hit=()=>{
+    clear(); tgt=null;
+    const e=document.elementFromPoint(r.left+r.width/2,lastY); if(!e) return;
+    const it=e.closest(".item[data-fid]"), g=e.closest(".grp[data-gi]");
+    if(it&&it!==src){const b=it.getBoundingClientRect(),after=lastY>b.top+b.height/2;
+      it.classList.add(after?"da":"db"); tgt={fid:it.dataset.fid,after};}
+    else if(g){g.classList.add("dt"); tgt={group:groups[+g.dataset.gi]};}
+  };
+  const scroll=()=>{ /* 画面の端に近いと自動スクロール */
+    const h=innerHeight, y=lastY; let d=0;
+    if(y<90) d=-Math.ceil((90-y)/6); else if(y>h-90) d=Math.ceil((y-(h-90))/6);
+    if(d){window.scrollBy(0,d);hit();}
+  };
+  timer=setInterval(scroll,16);
+  const move=e=>{lastY=e.clientY; ghost.style.top=(e.clientY-oy)+"px"; hit();};
+  const end=e=>{
+    clearInterval(timer);
+    document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",end);document.removeEventListener("pointercancel",end);
+    ghost.remove(); src.classList.remove("dragging"); clear();
+    if(e.type==="pointerup"&&tgt) moveFixed(id,tgt.fid,tgt.group,tgt.after);
+  };
+  document.addEventListener("pointermove",move);document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
 }
 function editFixed(f){
   const isNew=!f; f=f||{name:"",amount:"",memo:"",category:"",purposeAccountId:""};

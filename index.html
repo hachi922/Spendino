@@ -55,6 +55,9 @@ label{display:block;font-size:13px;color:var(--mut);margin:9px 0 3px}
 .addrow input{min-width:0}
 details{margin-top:4px}
 summary{cursor:pointer;color:var(--mut);font-size:14px;padding:4px 0;min-height:32px}
+.grp{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border-radius:9px;min-height:32px;padding:4px 10px;background:var(--card2);margin-top:8px;font-weight:bold;font-size:14px;text-align:left}
+.grp .gs{font-weight:normal;font-size:12px;color:var(--mut);margin-left:6px}
+.grp .gv{white-space:nowrap}.grp .gv.zero{color:var(--green);font-weight:normal;font-size:12px}
 .stale{color:#ffb84d;font-size:13px;font-weight:bold}
 .chip{display:inline-block;font-size:13px;background:var(--chipbg);border-radius:999px;padding:1px 8px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -276,7 +279,8 @@ function openForm(title,fields,onSave,onDelete){
       if(f.type==="checkbox") return '<label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px">'+
         '<input type="checkbox" id="ff_'+f.key+'" style="width:24px;height:24px"'+(f.value?" checked":"")+">"+esc(f.label)+"</label>";
       return "<label>"+esc(f.label)+'</label><input id="ff_'+f.key+'" type="'+(f.type||"text")+'"'+
-        (f.type==="number"?' inputmode="numeric"':"")+' value="'+esc(f.value??"")+'" placeholder="'+esc(f.ph||"")+'">';
+        (f.type==="number"?' inputmode="numeric"':"")+' value="'+esc(f.value??"")+'" placeholder="'+esc(f.ph||"")+'"'+(f.list?' list="dl_'+f.key+'"':"")+'>'+
+        (f.list?'<datalist id="dl_'+f.key+'">'+f.list.map(x=>'<option value="'+esc(x)+'">').join("")+"</datalist>":"");
     }).join(""));
   $("fCancel").onclick=closeSheet;
   if(onDelete) $("fDelete").onclick=()=>{if(confirm("削除する？")){closeSheet();onDelete();}};
@@ -292,11 +296,19 @@ function openForm(title,fields,onSave,onDelete){
 }
 
 /* ---------- 固定費タブ ---------- */
+function getCollapsed(){try{return JSON.parse(localStorage.getItem("spendino_fc_closed")||"[]");}catch(e){return[];}}
+function setCollapsed(a){try{localStorage.setItem("spendino_fc_closed",JSON.stringify(a));}catch(e){}}
 function renderFixed(){
   if(!fcPeriod) fcPeriod=currentPeriod();
   const main=mainAccount(), list=fixedOfPeriod(fcPeriod);
   const unpaid=list.filter(f=>!f.paid), paid=list.filter(f=>f.paid);
   const nextKey=addMonthsKey(fcPeriod,1), nextEmpty=fixedOfPeriod(nextKey).length===0;
+  /* カテゴリ分け：最初に出てきた順。未分類は最後 */
+  const catOf=f=>(f.category||"").trim();
+  const cats=[]; list.forEach(f=>{const c=catOf(f); if(c&&!cats.includes(c)) cats.push(c);});
+  const hasCats=cats.length>0, groups=[...cats];
+  if(hasCats&&list.some(f=>!catOf(f))) groups.push("");
+  const collapsed=getCollapsed();
   const row=f=>
     '<div class="item'+(f.paid?" paid":"")+'">'+
     '<button class="check'+(f.paid?" on":"")+'" data-act="toggle" data-id="'+esc(f.id)+'" aria-label="支払い済み切替">✓</button>'+
@@ -315,8 +327,16 @@ function renderFixed(){
     '<div class="line-row"><span>未払い固定費</span><span class="v">'+yen(unpaidFixedTotal(fcPeriod))+"</span></div>"+
     '<div class="mut">残高は口座タブで更新してね（ここは表示だけ）</div></div>'+
     '<div class="card"><h2>固定費</h2>'+
-    (list.length?unpaid.map(row).join("")+paid.map(row).join("")
-      :'<p class="mut">この期間の固定費はまだないよ。</p>')+
+    (!list.length?'<p class="mut">この期間の固定費はまだないよ。</p>'
+      :!hasCats?unpaid.map(row).join("")+paid.map(row).join("")
+      :groups.map((c,gi)=>{
+        const mem=list.filter(f=>catOf(f)===c), un=mem.filter(f=>!f.paid), pd=mem.filter(f=>f.paid);
+        const sum=un.reduce((t,f)=>t+num(f.amount),0), closed=collapsed.includes(c);
+        return '<button class="grp" data-gi="'+gi+'"><span>'+(closed?"▶ ":"▼ ")+esc(c||"未分類")+
+          '<span class="gs">'+mem.length+'件</span></span>'+
+          (un.length?'<span class="gv">未払い '+yen(sum)+"</span>":'<span class="gv zero">✓ 全部支払い済み</span>')+"</button>"+
+          (closed?"":un.map(row).join("")+pd.map(row).join(""));
+      }).join(""))+
     '<div class="row" style="margin-top:12px"><button id="fcAdd" class="pri">＋ 固定費を追加</button>'+
     (list.length&&nextEmpty?'<button id="fcCopy">次の期間へコピー</button>':"")+"</div>"+
     (list.length&&nextEmpty?'<p class="mut">次の期間（'+esc(periodLabel(nextKey))+'）が空だよ。同じ固定費をコピーできるよ。</p>':"")+
@@ -324,6 +344,10 @@ function renderFixed(){
   $("fcPrev").onclick=()=>{fcPeriod=addMonthsKey(fcPeriod,-1);render();};
   $("fcNext").onclick=()=>{fcPeriod=addMonthsKey(fcPeriod,1);render();};
   $("fcAdd").onclick=()=>editFixed(null);
+  $("tab-fixed").querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>{
+    const c=groups[+b.dataset.gi], cur=getCollapsed();
+    setCollapsed(cur.includes(c)?cur.filter(x=>x!==c):[...cur,c]); render();
+  });
   const cp=$("fcCopy");
   if(cp) cp.onclick=()=>mutate(()=>{
     fixedOfPeriod(fcPeriod).forEach((f,i)=>state.fixedCosts.push(
@@ -345,7 +369,7 @@ function renderFixed(){
       return;
     }
     /* ▲▼ 並び替え（同じ支払い状態の中で入れ替え） */
-    const sibs=fixedOfPeriod(fcPeriod).filter(x=>!!x.paid===!!f.paid);
+    const sibs=fixedOfPeriod(fcPeriod).filter(x=>!!x.paid===!!f.paid&&catOf(x)===catOf(f));
     const i=sibs.indexOf(f), j=act==="up"?i-1:i+1;
     if(j<0||j>=sibs.length) return;
     /* 削除や追加で番号が重なっていても動くよう、まず並び順どおりに振り直してから入れ替える */
@@ -354,12 +378,14 @@ function renderFixed(){
   });
 }
 function editFixed(f){
-  const isNew=!f; f=f||{name:"",amount:"",memo:"",purposeAccountId:""};
+  const isNew=!f; f=f||{name:"",amount:"",memo:"",category:"",purposeAccountId:""};
+  const catList=[...new Set(state.fixedCosts.map(x=>(x.category||"").trim()).filter(Boolean))];
   const purposeOpts=[{v:"",t:"（なし）"},...state.accounts.filter(a=>a.kind==="purpose")
     .map(a=>({v:a.id,t:a.name}))];
   openForm(isNew?"固定費を追加":"固定費を編集",[
     {key:"name",label:"項目名",value:f.name,ph:"家賃、電気代など"},
     {key:"amount",label:"金額（円）",type:"number",value:f.amount},
+    {key:"category",label:"カテゴリ（任意・同じ名前でまとまるよ）",value:f.category||"",ph:"住まい、通信、保険など",list:catList},
     {key:"memo",label:"メモ",value:f.memo||""},
     {key:"purposeAccountId",label:"支払い済みにしたら足す目的別口座（任意）",type:"select",
      options:purposeOpts,value:f.purposeAccountId||""}
@@ -748,6 +774,7 @@ function mapImported(j){
       amount:num(pick(f,["amount","value","price"])),
       paid:!!pick(f,["paid","isPaid","done"]),
       memo:String(pick(f,["memo","note"])||""),
+      category:String(pick(f,["category","group"])||""),
       purposeAccountId:pick(f,["purposeAccountId"])||"",
       sortOrder:num(pick(f,["sortOrder","order"])??i)};
   });

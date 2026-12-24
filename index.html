@@ -477,8 +477,7 @@ function renderAccounts(){
     '<div class="move"><button data-aup="'+esc(a.id)+'">▲</button><button data-adown="'+esc(a.id)+'">▼</button></div>'+
     '<button class="small" data-aedit="'+esc(a.id)+'">編集</button></div>';
   const group=(title,list)=>list.length?
-    '<div class="card"><h2>'+title+'</h2>'+list.map(row).join("")+
-    '<div class="line-row"><span>小計（合計に含める分）</span><span class="v">'+yen(sum(list))+"</span></div></div>":"";
+    '<div class="card"><h2>'+title+'</h2>'+list.map(row).join("")+"</div>":"";
   $("tab-accounts").innerHTML=
     '<div class="grid2">'+
     '<div class="stat"><div class="k">代表口座</div><div class="v">'+yen(sum(main))+"</div></div>"+

@@ -15,81 +15,74 @@
 :root{color-scheme:dark;--bg:#14161a;--card:#1e2128;--card2:#262a33;--ink:#f2f3f5;--mut:#a7adb8;--acc:#e8762c;--accink:#fff;--line:#2c3038;--green:#3ecf6e;--red:#ff6b6b;--headerbg:rgba(20,22,26,.96);--chipbg:#2c3038;--toastbg:#f2f3f5;--toastink:#14161a}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
-header{position:sticky;top:0;background:var(--headerbg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:6px 12px;z-index:5}
-h1{font-size:17px;margin:0;display:inline-block;white-space:nowrap}h1 .sub{font-size:12px;color:var(--mut);font-weight:normal;margin-left:6px}
-.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sp{flex:1}
-button{font:inherit;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:5px 12px;min-height:34px;font-size:14px;cursor:pointer;color:var(--ink)}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+header{position:sticky;top:0;background:var(--headerbg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 14px;z-index:5}
+h1{font-size:20px;margin:0;display:inline-block}h1 .sub{font-size:13px;color:var(--mut);font-weight:normal;margin-left:6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+button{font:inherit;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;color:var(--ink)}
 button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:bold}
 button.danger{color:var(--red)}
-button.small{padding:2px 10px;min-height:30px;font-size:13px}
-button.iconbtn{padding:2px 8px;min-height:34px;min-width:38px;font-size:16px}
+button.small{padding:4px 12px;min-height:36px;font-size:14px}
+button.iconbtn{padding:6px 10px;min-height:40px;min-width:44px;font-size:18px}
 button:active{transform:scale(.97)}
-main{max-width:760px;margin:0 auto;padding:6px 10px 84px}
-input,select,textarea{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);width:100%}
-textarea{min-height:64px;line-height:1.5}
-label{display:block;font-size:13px;color:var(--mut);margin:9px 0 3px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0}
-.card h2{font-size:15px;margin:0 0 4px}
-.big{font-size:28px;font-weight:bold;line-height:1.2;word-break:break-all}
-.big .yen{font-size:16px;color:var(--mut)}
-.mut{color:var(--mut);font-size:13px}
+main{max-width:760px;margin:0 auto;padding:12px 14px 110px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:80px;line-height:1.5}
+label{display:block;font-size:14px;color:var(--mut);margin:14px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card h2{font-size:17px;margin:0 0 8px}
+.big{font-size:34px;font-weight:bold;line-height:1.25;word-break:break-all}
+.big .yen{font-size:20px;color:var(--mut)}
+.mut{color:var(--mut);font-size:14px}
 .neg{color:var(--red)}
-.line-row{display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-size:14px}
+.line-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
 .line-row .v{font-weight:bold;white-space:nowrap}
-.item{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:none}
 .item .main{flex:1;min-width:0}
-.item .name{font-size:15px;overflow-wrap:anywhere}
-.item .meta{font-size:12px;color:var(--mut)}
-.item .amt{font-weight:bold;font-size:15px;white-space:nowrap}
+.item .name{font-size:16px;overflow-wrap:anywhere}
+.item .meta{font-size:13px;color:var(--mut)}
+.item .amt{font-weight:bold;font-size:17px;white-space:nowrap}
 .item.paid{opacity:.45}
 .item.paid .name{text-decoration:line-through}
-.check{flex:none;width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid var(--mut);background:transparent;padding:0;min-height:26px;font-size:14px;color:transparent;line-height:1}
+.check{flex:none;width:34px;height:34px;min-width:34px;border-radius:50%;border:2px solid var(--mut);background:transparent;padding:0;min-height:34px;font-size:17px;color:transparent;line-height:1}
 .check.on{background:var(--green);border-color:var(--green);color:#0c2413;font-weight:bold}
 .move{flex:none;display:flex;flex-direction:column;gap:2px}
-.move button{padding:0 7px;min-height:18px;font-size:10px;border-radius:7px;line-height:1.2}
-.navrow{display:flex;align-items:center;gap:6px;margin:3px 0}
-.navrow .ttl{flex:1;text-align:center;font-weight:bold;font-size:15px}
-.addrow{display:grid;grid-template-columns:1fr 110px auto;gap:6px;margin-top:6px}
+.move button{padding:0 8px;min-height:24px;font-size:12px;border-radius:8px;line-height:1.4}
+.navrow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.navrow .ttl{flex:1;text-align:center;font-weight:bold;font-size:17px}
+.addrow{display:grid;grid-template-columns:1fr 130px auto;gap:8px;margin-top:10px}
 .addrow input{min-width:0}
-details{margin-top:4px}
-summary{cursor:pointer;color:var(--mut);font-size:14px;padding:4px 0;min-height:32px}
-.grp{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border-radius:9px;min-height:32px;padding:4px 10px;background:var(--card2);margin-top:8px;font-weight:bold;font-size:14px;text-align:left}
-.grp .gs{font-weight:normal;font-size:12px;color:var(--mut);margin-left:6px}
-.grp .gv{white-space:nowrap}.grp .gv.zero{color:var(--green);font-weight:normal;font-size:12px}
-.dh{flex:none;touch-action:none;cursor:grab;padding:0 6px;min-height:34px;min-width:30px;font-size:18px;line-height:1;background:none;border:none;color:var(--mut);user-select:none;-webkit-user-select:none}
-.item.dragging{opacity:.35}.item.db{box-shadow:0 -2px 0 var(--acc)}.item.da{box-shadow:0 2px 0 var(--acc)}
-.grp.dt{outline:2px solid var(--acc)}
-#dragghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;background:var(--card2);border:1px solid var(--acc);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--mut);font-size:15px;padding:8px 0;min-height:40px}
 .stale{color:#ffb84d;font-size:13px;font-weight:bold}
-.chip{display:inline-block;font-size:13px;background:var(--chipbg);border-radius:999px;padding:1px 8px;color:var(--mut)}
+.chip{display:inline-block;font-size:13px;background:var(--chipbg);border-radius:999px;padding:2px 10px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:var(--card2);border-radius:10px;padding:6px 10px}
+.stat{background:var(--card2);border-radius:12px;padding:10px 12px}
 .stat .k{font-size:13px;color:var(--mut)}
-.stat .v{font-size:17px;font-weight:bold;word-break:break-all}
-#tabbar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:760px;bottom:0;z-index:6;background:#101216;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-#tabbar button{flex:1;background:none;border:none;border-radius:0;min-height:46px;padding:3px 0 4px;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-#tabbar button .ic{font-size:18px;line-height:1.1}
+.stat .v{font-size:20px;font-weight:bold;word-break:break-all}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#101216;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#tabbar button{flex:1;background:none;border:none;border-radius:0;min-height:58px;padding:6px 0 8px;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#tabbar button .ic{font-size:21px;line-height:1.15}
 #tabbar button.on{color:var(--acc);font-weight:bold}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;overflow:auto;padding:10px}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:620px;margin:0 auto;padding:12px 14px}
-.sheet h2{margin:2px 0 4px;font-size:17px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;overflow:auto;padding:14px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:620px;margin:0 auto;padding:18px}
+.sheet h2{margin:4px 0 8px;font-size:20px}
 .hide{display:none!important}
-#toast{position:fixed;left:50%;bottom:68px;transform:translateX(-50%);background:var(--toastbg);color:var(--toastink);padding:7px 14px;border-radius:999px;z-index:30;font-size:14px;max-width:92vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--toastbg);color:var(--toastink);padding:10px 18px;border-radius:999px;z-index:30;font-size:15px;max-width:92vw;text-align:center}
 .loginbox{text-align:center;padding:48px 16px}
 .loginbox .big-ic{font-size:56px}
-.note{border:1px dashed var(--line);border-radius:14px;padding:8px 10px;font-size:13px;line-height:1.55;margin:8px 0;color:var(--mut)}
+.note{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;margin:12px 0;color:var(--mut)}
 a{color:#ffa07a}
-@media(max-width:420px){.addrow{grid-template-columns:1fr 96px auto}.big{font-size:26px}}
+@media(max-width:420px){.addrow{grid-template-columns:1fr 108px auto}.big{font-size:30px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="row" style="flex-wrap:nowrap">
+  <div class="row">
     <h1>👛 Spendino<span class="sub">スペンディーノ</span></h1>
     <span class="sp"></span>
-    <span id="syncState" class="mut" style="font-size:11px;white-space:nowrap"></span>
+    <span id="syncState" class="mut"></span>
     <button id="btnGear" class="iconbtn hide" aria-label="設定">⚙️</button>
   </div>
 </header>
@@ -98,6 +91,7 @@ a{color:#ffa07a}
     <div class="big-ic">👛</div>
     <p>Googleログインすると、スマホとパソコンで<br>同じ家計データを同期して使えるよ。</p>
     <div id="gisBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+    <button id="btnRedirectLogin" class="btn" style="margin-top:14px">ホーム画面のアイコンから開いたときはこちら</button>
     <p class="mut" style="margin-top:16px">家計データは自分のFirestoreにだけ保存され、<br>このページ（GitHub）には含まれません。</p>
   </div>
   <div id="appView" class="hide">
@@ -192,27 +186,18 @@ const unpaidFixedTotal=key=>fixedOfPeriod(key).filter(f=>!f.paid).reduce((s,f)=>
 /* ---------- 同期（users/{uid}/spendino/state に全体を1ドキュメント） ---------- */
 const stateDoc=()=>db.collection("users").doc(user.uid).collection("spendino").doc("state");
 function setSyncLabel(t){$("syncState").textContent=t;}
-let savePending=false;
-async function doSave(){
-  savePending=false; if(!user) return;
-  const at=new Date().toISOString(); lastAppliedAt=at;
-  try{
-    /* JSONを通して undefined を落とす（Firestoreはundefinedを保存できない） */
-    await stateDoc().set({state:JSON.parse(JSON.stringify(state)),updatedAt:at});
-    setSyncLabel("同期済み "+fmtDateTime(at).slice(5));
-  }catch(e){ setSyncLabel("保存エラー"); toast("保存できなかった: "+e.message); }
-}
 function save(){
   if(!user||applyingRemote) return;
   setSyncLabel("保存中…");
-  savePending=true; clearTimeout(saveTimer);
-  saveTimer=setTimeout(doSave,700);
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    const at=new Date().toISOString(); lastAppliedAt=at;
+    try{
+      await stateDoc().set({state,updatedAt:at});
+      setSyncLabel("同期済み "+fmtDateTime(at).slice(5));
+    }catch(e){ setSyncLabel("保存エラー"); toast("保存できなかった: "+e.message); }
+  },700);
 }
-/* 入力した直後にアプリを閉じても、保存待ちの分を送る */
-document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="hidden"&&savePending){clearTimeout(saveTimer);doSave();}
-});
-window.addEventListener("pagehide",()=>{if(savePending){clearTimeout(saveTimer);doSave();}});
 function mutate(fn){ fn(); render(); save(); }
 
 /* ---------- 認証（Recipinoと同じ方式） ---------- */
@@ -226,6 +211,12 @@ function mutate(fn){ fn(); render(); save(); }
     }});
   google.accounts.id.renderButton($("gisBtn"),{theme:"outline",size:"large",text:"signin_with",locale:"ja",width:280});
 })();
+/* ホーム画面アイコン（standalone）ではGISがorigin_mismatchになるため、リダイレクト方式を用意 */
+auth.getRedirectResult().catch(e=>toast("ログインできなかった: "+e.message));
+$("btnRedirectLogin").onclick=()=>{
+  const p=new firebase.auth.GoogleAuthProvider();
+  auth.signInWithRedirect(p).catch(e=>toast("ログインできなかった: "+e.message));
+};
 auth.onAuthStateChanged(u=>{
   user=u; if(unsub){unsub();unsub=null;}
   $("loginView").classList.toggle("hide",!!u);
@@ -237,9 +228,6 @@ auth.onAuthStateChanged(u=>{
   setSyncLabel("読み込み中…");
   unsub=stateDoc().onSnapshot(snap=>{
     if(!snap.exists){
-      /* 端末にキャッシュが無いままオフラインで開いたときの「存在しない」は本物ではない。
-         ここで空のデータを書き込むと、同期先の本物のデータを消してしまうので何もしない */
-      if(snap.metadata&&snap.metadata.fromCache){setSyncLabel("オフライン（接続待ち）");return;}
       state=emptyState(); lastAppliedAt=new Date().toISOString();
       stateDoc().set({state,updatedAt:lastAppliedAt}).catch(e=>toast("初期化エラー: "+e.message));
       render(); setSyncLabel("同期済み"); return;
@@ -283,8 +271,7 @@ function openForm(title,fields,onSave,onDelete){
       if(f.type==="checkbox") return '<label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px">'+
         '<input type="checkbox" id="ff_'+f.key+'" style="width:24px;height:24px"'+(f.value?" checked":"")+">"+esc(f.label)+"</label>";
       return "<label>"+esc(f.label)+'</label><input id="ff_'+f.key+'" type="'+(f.type||"text")+'"'+
-        (f.type==="number"?' inputmode="numeric"':"")+' value="'+esc(f.value??"")+'" placeholder="'+esc(f.ph||"")+'"'+(f.list?' list="dl_'+f.key+'"':"")+'>'+
-        (f.list?'<datalist id="dl_'+f.key+'">'+f.list.map(x=>'<option value="'+esc(x)+'">').join("")+"</datalist>":"");
+        (f.type==="number"?' inputmode="numeric"':"")+' value="'+esc(f.value??"")+'" placeholder="'+esc(f.ph||"")+'">';
     }).join(""));
   $("fCancel").onclick=closeSheet;
   if(onDelete) $("fDelete").onclick=()=>{if(confirm("削除する？")){closeSheet();onDelete();}};
@@ -300,26 +287,20 @@ function openForm(title,fields,onSave,onDelete){
 }
 
 /* ---------- 固定費タブ ---------- */
-const FC_CATS=["通信費","サブスク","保険・金融","貯金","その他"];
-function getCollapsed(){try{return JSON.parse(localStorage.getItem("spendino_fc_closed")||"[]");}catch(e){return[];}}
-function setCollapsed(a){try{localStorage.setItem("spendino_fc_closed",JSON.stringify(a));}catch(e){}}
 function renderFixed(){
   if(!fcPeriod) fcPeriod=currentPeriod();
   const main=mainAccount(), list=fixedOfPeriod(fcPeriod);
   const unpaid=list.filter(f=>!f.paid), paid=list.filter(f=>f.paid);
   const nextKey=addMonthsKey(fcPeriod,1), nextEmpty=fixedOfPeriod(nextKey).length===0;
-  /* カテゴリ分け：最初に出てきた順。未分類は最後 */
-  const catOf=f=>FC_CATS.includes(f.category)?f.category:"その他";
-  const groups=FC_CATS.filter(c=>list.some(f=>catOf(f)===c)), hasCats=groups.length>0;
-  const collapsed=getCollapsed();
   const row=f=>
-    '<div class="item'+(f.paid?" paid":"")+'" data-fid="'+esc(f.id)+'">'+
-    '<button class="check'+(f.paid?" on":"")+'" data-act="toggle" data-id="'+esc(f.id)+'" aria-label="支払い済み切替">✓</button>'+
+    '<div class="item'+(f.paid?" paid":"")+'">'+
+    '<button class="check'+(f.paid?" on":"")+'" data-act="toggle" data-id="'+f.id+'" aria-label="支払い済み切替">✓</button>'+
     '<div class="main"><div class="name">'+esc(f.name)+'</div>'+
     (f.memo?'<div class="meta">'+esc(f.memo)+"</div>":"")+"</div>"+
     '<div class="amt">'+yen(f.amount)+"</div>"+
-    '<button class="dh" data-drag="'+esc(f.id)+'" aria-label="ドラッグで並べ替え">⠿</button>'+
-    '<button class="small" data-act="edit" data-id="'+esc(f.id)+'">編集</button></div>';
+    '<div class="move"><button data-act="up" data-id="'+f.id+'">▲</button>'+
+    '<button data-act="down" data-id="'+f.id+'">▼</button></div>'+
+    '<button class="small" data-act="edit" data-id="'+f.id+'">編集</button></div>';
   $("tab-fixed").innerHTML=
     '<div class="navrow"><button class="iconbtn" id="fcPrev">◀</button>'+
     '<div class="ttl">'+esc(periodLabel(fcPeriod))+"</div>"+
@@ -329,16 +310,8 @@ function renderFixed(){
     '<div class="line-row"><span>未払い固定費</span><span class="v">'+yen(unpaidFixedTotal(fcPeriod))+"</span></div>"+
     '<div class="mut">残高は口座タブで更新してね（ここは表示だけ）</div></div>'+
     '<div class="card"><h2>固定費</h2>'+
-    (!list.length?'<p class="mut">この期間の固定費はまだないよ。</p>'
-      :!hasCats?unpaid.map(row).join("")+paid.map(row).join("")
-      :groups.map((c,gi)=>{
-        const mem=list.filter(f=>catOf(f)===c), un=mem.filter(f=>!f.paid), pd=mem.filter(f=>f.paid);
-        const sum=un.reduce((t,f)=>t+num(f.amount),0), closed=collapsed.includes(c);
-        return '<button class="grp" data-gi="'+gi+'"><span>'+(closed?"▶ ":"▼ ")+esc(c)+
-          '<span class="gs">'+mem.length+'件</span></span>'+
-          (un.length?'<span class="gv">未払い '+yen(sum)+"</span>":'<span class="gv zero">✓ 全部支払い済み</span>')+"</button>"+
-          (closed?"":un.map(row).join("")+pd.map(row).join(""));
-      }).join(""))+
+    (list.length?unpaid.map(row).join("")+paid.map(row).join("")
+      :'<p class="mut">この期間の固定費はまだないよ。</p>')+
     '<div class="row" style="margin-top:12px"><button id="fcAdd" class="pri">＋ 固定費を追加</button>'+
     (list.length&&nextEmpty?'<button id="fcCopy">次の期間へコピー</button>':"")+"</div>"+
     (list.length&&nextEmpty?'<p class="mut">次の期間（'+esc(periodLabel(nextKey))+'）が空だよ。同じ固定費をコピーできるよ。</p>':"")+
@@ -346,13 +319,6 @@ function renderFixed(){
   $("fcPrev").onclick=()=>{fcPeriod=addMonthsKey(fcPeriod,-1);render();};
   $("fcNext").onclick=()=>{fcPeriod=addMonthsKey(fcPeriod,1);render();};
   $("fcAdd").onclick=()=>editFixed(null);
-  $("tab-fixed").querySelectorAll("[data-drag]").forEach(b=>b.addEventListener("pointerdown",e=>{
-    if(e.button>0) return; startDrag(e,b.dataset.drag,groups);
-  }));
-  $("tab-fixed").querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>{
-    const c=groups[+b.dataset.gi], cur=getCollapsed();
-    setCollapsed(cur.includes(c)?cur.filter(x=>x!==c):[...cur,c]); render();
-  });
   const cp=$("fcCopy");
   if(cp) cp.onclick=()=>mutate(()=>{
     fixedOfPeriod(fcPeriod).forEach((f,i)=>state.fixedCosts.push(
@@ -373,63 +339,20 @@ function renderFixed(){
       }
       return;
     }
+    /* ▲▼ 並び替え（同じ支払い状態の中で入れ替え） */
+    const sibs=fixedOfPeriod(fcPeriod).filter(x=>!!x.paid===!!f.paid);
+    const i=sibs.indexOf(f), j=act==="up"?i-1:i+1;
+    if(j<0||j>=sibs.length) return;
+    mutate(()=>{const t=sibs[i].sortOrder;sibs[i].sortOrder=sibs[j].sortOrder;sibs[j].sortOrder=t;});
   });
 }
-/* ドラッグ移動：targetが項目ならその前/後ろ、グループの帯ならそのグループの先頭に入れる */
-function moveFixed(id,tFid,tGroup,after){
-  const list=fixedOfPeriod(fcPeriod), f=list.find(x=>x.id===id); if(!f) return false;
-  const catOf=x=>FC_CATS.includes(x.category)?x.category:"その他";
-  const others=list.filter(x=>x!==f); let cat,idx;
-  if(tFid){
-    const t=others.find(x=>x.id===tFid); if(!t) return false;
-    cat=catOf(t); idx=others.indexOf(t)+(after?1:0);
-  }else{
-    cat=tGroup; const first=others.find(x=>catOf(x)===cat);
-    idx=first?others.indexOf(first):others.length;
-  }
-  mutate(()=>{f.category=cat; others.splice(idx,0,f); others.forEach((x,k)=>{x.sortOrder=k;});});
-  return true;
-}
-function startDrag(ev,id,groups){
-  const src=ev.target.closest(".item"); if(!src) return;
-  ev.preventDefault();
-  const r=src.getBoundingClientRect(), ghost=src.cloneNode(true);
-  ghost.id="dragghost"; ghost.style.width=r.width+"px"; ghost.style.left=r.left+"px"; ghost.style.top=r.top+"px";
-  document.body.appendChild(ghost); src.classList.add("dragging");
-  const oy=ev.clientY-r.top; let tgt=null, lastY=ev.clientY, timer=null;
-  const clear=()=>document.querySelectorAll(".db,.da,.dt").forEach(e=>e.classList.remove("db","da","dt"));
-  const hit=()=>{
-    clear(); tgt=null;
-    const e=document.elementFromPoint(r.left+r.width/2,lastY); if(!e) return;
-    const it=e.closest(".item[data-fid]"), g=e.closest(".grp[data-gi]");
-    if(it&&it!==src){const b=it.getBoundingClientRect(),after=lastY>b.top+b.height/2;
-      it.classList.add(after?"da":"db"); tgt={fid:it.dataset.fid,after};}
-    else if(g){g.classList.add("dt"); tgt={group:groups[+g.dataset.gi]};}
-  };
-  const scroll=()=>{ /* 画面の端に近いと自動スクロール */
-    const h=innerHeight, y=lastY; let d=0;
-    if(y<90) d=-Math.ceil((90-y)/6); else if(y>h-90) d=Math.ceil((y-(h-90))/6);
-    if(d){window.scrollBy(0,d);hit();}
-  };
-  timer=setInterval(scroll,16);
-  const move=e=>{lastY=e.clientY; ghost.style.top=(e.clientY-oy)+"px"; hit();};
-  const end=e=>{
-    clearInterval(timer);
-    document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",end);document.removeEventListener("pointercancel",end);
-    ghost.remove(); src.classList.remove("dragging"); clear();
-    if(e.type==="pointerup"&&tgt) moveFixed(id,tgt.fid,tgt.group,tgt.after);
-  };
-  document.addEventListener("pointermove",move);document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
-}
 function editFixed(f){
-  const isNew=!f; f=f||{name:"",amount:"",memo:"",category:"",purposeAccountId:""};
-
+  const isNew=!f; f=f||{name:"",amount:"",memo:"",purposeAccountId:""};
   const purposeOpts=[{v:"",t:"（なし）"},...state.accounts.filter(a=>a.kind==="purpose")
     .map(a=>({v:a.id,t:a.name}))];
   openForm(isNew?"固定費を追加":"固定費を編集",[
     {key:"name",label:"項目名",value:f.name,ph:"家賃、電気代など"},
     {key:"amount",label:"金額（円）",type:"number",value:f.amount},
-    {key:"category",label:"カテゴリ",type:"select",options:FC_CATS.map(c=>({v:c,t:c})),value:FC_CATS.includes(f.category)?f.category:"その他"},
     {key:"memo",label:"メモ",value:f.memo||""},
     {key:"purposeAccountId",label:"支払い済みにしたら足す目的別口座（任意）",type:"select",
      options:purposeOpts,value:f.purposeAccountId||""}
@@ -463,7 +386,7 @@ function pocketRow(p){
   return '<div class="item"><div class="main"><div class="name">'+esc(p.name||"買い物")+'</div>'+
     '<div class="meta">'+esc(fmtDateTime(p.createdAt))+"</div></div>"+
     '<div class="amt">'+yen(p.amount)+"</div>"+
-    '<button class="small" data-pedit="'+esc(p.id)+'">編集</button></div>';
+    '<button class="small" data-pedit="'+p.id+'">編集</button></div>';
 }
 function renderPocket(){
   const c=pocketCalc(), w=walletCalc();
@@ -530,8 +453,7 @@ function renderPocket(){
 const KIND_LABEL={main:"代表口座",purpose:"目的別積立",other:"その他"};
 function isStale(a){
   if(!a.updatedAt) return true;
-  const lim=new Date(); lim.setMonth(lim.getMonth()-2); /* 2か月より前 */
-  return new Date(a.updatedAt).getTime()<lim.getTime();
+  return Date.now()-new Date(a.updatedAt).getTime()>14*24*3600*1000;
 }
 function renderAccounts(){
   const sorted=[...state.accounts].sort((a,b)=>(a.sortOrder??0)-(b.sortOrder??0));
@@ -542,12 +464,13 @@ function renderAccounts(){
     '<div class="item"><div class="main"><div class="name">'+esc(a.name)+
     (a.excludeFromTotal?' <span class="chip">合計に含めない</span>':"")+"</div>"+
     '<div class="meta">最終更新 '+esc(fmtDateTime(a.updatedAt))+
-    (isStale(a)?' <span class="stale">⚠ 2か月以上未更新</span>':"")+"</div></div>"+
+    (isStale(a)?' <span class="stale">⚠ 2週間以上未更新</span>':"")+"</div></div>"+
     '<div class="amt">'+yen(a.balance)+"</div>"+
-    '<div class="move"><button data-aup="'+esc(a.id)+'">▲</button><button data-adown="'+esc(a.id)+'">▼</button></div>'+
-    '<button class="small" data-aedit="'+esc(a.id)+'">編集</button></div>';
+    '<div class="move"><button data-aup="'+a.id+'">▲</button><button data-adown="'+a.id+'">▼</button></div>'+
+    '<button class="small" data-aedit="'+a.id+'">編集</button></div>';
   const group=(title,list)=>list.length?
-    '<div class="card"><h2>'+title+'</h2>'+list.map(row).join("")+"</div>":"";
+    '<div class="card"><h2>'+title+'</h2>'+list.map(row).join("")+
+    '<div class="line-row"><span>小計（合計に含める分）</span><span class="v">'+yen(sum(list))+"</span></div></div>":"";
   $("tab-accounts").innerHTML=
     '<div class="grid2">'+
     '<div class="stat"><div class="k">代表口座</div><div class="v">'+yen(sum(main))+"</div></div>"+
@@ -615,7 +538,7 @@ function renderCard(){
       (isInvestment(u)?' <span class="chip">投信積立</span>':"")+"</div>"+
       '<div class="meta">'+esc(fmtDate(u.date))+(u.card?" ・ "+esc(u.card):"")+"</div></div>"+
       '<div class="amt">'+yen(u.amount)+"</div>"+
-      '<button class="small" data-cedit="'+esc(u.id)+'">編集</button></div>').join("")
+      '<button class="small" data-cedit="'+u.id+'">編集</button></div>').join("")
       :'<p class="mut">この月の明細はないよ。</p>')+
     '<div class="row" style="margin-top:12px"><button id="cdAdd" class="pri">＋ 明細を追加</button></div></div>'+
     '<p class="note">楽天カードの確定版メールからの取り込みは、たまに頼んでSpace版へ入れたあと、設定タブのJSON取り込みでこちらへ移す形だよ（重複は自動でスキップ）。</p>';
@@ -665,7 +588,7 @@ function renderAssets(){
         yen(rs.reduce((s,x)=>s+num(x.amount),0))+"</span></div>"+
         rs.map(x=>'<div class="item"><div class="main"><div class="name">'+esc(x.name||x.kind||"資産")+"</div></div>"+
           '<div class="amt">'+yen(x.amount)+"</div>"+
-          '<button class="small" data-asedit="'+esc(x.id)+'">編集</button></div>').join("");
+          '<button class="small" data-asedit="'+x.id+'">編集</button></div>').join("");
     }).join(""):'<p class="mut">記録はまだないよ。JSON取り込みでSpace版から移せるよ。</p>')+
     '<div class="row" style="margin-top:12px"><button id="asAdd" class="pri">＋ 記録を追加</button></div></div>'+
     '<div class="card"><h2>つみたて試算</h2>'+
@@ -818,7 +741,6 @@ function mapImported(j){
       amount:num(pick(f,["amount","value","price"])),
       paid:!!pick(f,["paid","isPaid","done"]),
       memo:String(pick(f,["memo","note"])||""),
-      category:String(pick(f,["category","group"])||""),
       purposeAccountId:pick(f,["purposeAccountId"])||"",
       sortOrder:num(pick(f,["sortOrder","order"])??i)};
   });

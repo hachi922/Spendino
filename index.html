@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spendino（スペンディーノ）</title>
+<meta name="theme-color" content="#14161a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spendino">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{color-scheme:dark;--bg:#14161a;--card:#1e2128;--card2:#262a33;--ink:#f2f3f5;--mut:#a7adb8;--acc:#e8762c;--accink:#fff;--line:#2c3038;--green:#3ecf6e;--red:#ff6b6b;--headerbg:rgba(20,22,26,.96);--chipbg:#2c3038;--toastbg:#f2f3f5;--toastink:#14161a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+header{position:sticky;top:0;background:var(--headerbg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 14px;z-index:5}
+h1{font-size:20px;margin:0;display:inline-block}h1 .sub{font-size:13px;color:var(--mut);font-weight:normal;margin-left:6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+button{font:inherit;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;color:var(--ink)}
+button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:bold}
+button.danger{color:var(--red)}
+button.small{padding:4px 12px;min-height:36px;font-size:14px}
+button.iconbtn{padding:6px 10px;min-height:40px;min-width:44px;font-size:18px}
+button:active{transform:scale(.97)}
+main{max-width:760px;margin:0 auto;padding:12px 14px 110px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:80px;line-height:1.5}
+label{display:block;font-size:14px;color:var(--mut);margin:14px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card h2{font-size:17px;margin:0 0 8px}
+.big{font-size:34px;font-weight:bold;line-height:1.25;word-break:break-all}
+.big .yen{font-size:20px;color:var(--mut)}
+.mut{color:var(--mut);font-size:14px}
+.neg{color:var(--red)}
+.line-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
+.line-row .v{font-weight:bold;white-space:nowrap}
+.item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .main{flex:1;min-width:0}
+.item .name{font-size:16px;overflow-wrap:anywhere}
+.item .meta{font-size:13px;color:var(--mut)}
+.item .amt{font-weight:bold;font-size:17px;white-space:nowrap}
+.item.paid{opacity:.45}
+.item.paid .name{text-decoration:line-through}
+.check{flex:none;width:34px;height:34px;min-width:34px;border-radius:50%;border:2px solid var(--mut);background:transparent;padding:0;min-height:34px;font-size:17px;color:transparent;line-height:1}
+.check.on{background:var(--green);border-color:var(--green);color:#0c2413;font-weight:bold}
+.move{flex:none;display:flex;flex-direction:column;gap:2px}
+.move button{padding:0 8px;min-height:24px;font-size:12px;border-radius:8px;line-height:1.4}
+.navrow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.navrow .ttl{flex:1;text-align:center;font-weight:bold;font-size:17px}
+.addrow{display:grid;grid-template-columns:1fr 130px auto;gap:8px;margin-top:10px}
+.addrow input{min-width:0}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--mut);font-size:15px;padding:8px 0;min-height:40px}
+.stale{color:#ffb84d;font-size:13px;font-weight:bold}
+.chip{display:inline-block;font-size:13px;background:var(--chipbg);border-radius:999px;padding:2px 10px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card2);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:13px;color:var(--mut)}
+.stat .v{font-size:20px;font-weight:bold;word-break:break-all}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#101216;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#tabbar button{flex:1;background:none;border:none;border-radius:0;min-height:58px;padding:6px 0 8px;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#tabbar button .ic{font-size:21px;line-height:1.15}
+#tabbar button.on{color:var(--acc);font-weight:bold}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;overflow:auto;padding:14px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:620px;margin:0 auto;padding:18px}
+.sheet h2{margin:4px 0 8px;font-size:20px}
+.hide{display:none!important}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--toastbg);color:var(--toastink);padding:10px 18px;border-radius:999px;z-index:30;font-size:15px;max-width:92vw;text-align:center}
+.loginbox{text-align:center;padding:48px 16px}
+.loginbox .big-ic{font-size:56px}
+.note{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;margin:12px 0;color:var(--mut)}
+a{color:#ffa07a}
+@media(max-width:420px){.addrow{grid-template-columns:1fr 108px auto}.big{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>👛 Spendino<span class="sub">スペンディーノ</span></h1>
+    <span class="sp"></span>
+    <span id="syncState" class="mut"></span>
+    <button id="btnGear" class="iconbtn hide" aria-label="設定">⚙️</button>
+  </div>
+</header>
+<main>
+  <div id="loginView" class="loginbox hide">
+    <div class="big-ic">👛</div>
+    <p>Googleログインすると、スマホとパソコンで<br>同じ家計データを同期して使えるよ。</p>
+    <div id="gisBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+    <p class="mut" style="margin-top:16px">家計データは自分のFirestoreにだけ保存され、<br>このページ（GitHub）には含まれません。</p>
+  </div>
+  <div id="appView" class="hide">
+    <section id="tab-fixed"></section>
+    <section id="tab-pocket" class="hide"></section>
+    <section id="tab-accounts" class="hide"></section>
+    <section id="tab-card" class="hide"></section>
+    <section id="tab-assets" class="hide"></section>
+    <section id="tab-settings" class="hide"></section>
+  </div>
+</main>
+<nav id="tabbar" class="hide">
+  <button data-tab="fixed"><span class="ic">📌</span>固定費</button>
+  <button data-tab="pocket"><span class="ic">👛</span>小遣い</button>
+  <button data-tab="accounts"><span class="ic">🏦</span>口座</button>
+  <button data-tab="card"><span class="ic">💳</span>クレカ</button>
+  <button data-tab="assets"><span class="ic">📈</span>資産</button>
+  <button data-tab="settings"><span class="ic">⚙️</span>設定</button>
+</nav>
+<div id="modal" class="modal hide"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="hide"></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* Firebase web config（公開用。Recipinoと同じプロジェクト） */
+const firebaseConfig = {"apiKey": "AIzaSyAum5GxFtfiSBmmLqQRWusCJxZKzvmW0ow", "authDomain": "panyryno.firebaseapp.com", "projectId": "panyryno", "storageBucket": "panyryno.firebasestorage.app", "messagingSenderId": "678099181033", "appId": "1:678099181033:web:0b84a8dd7dea39ee603f78"};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth(), db = firebase.firestore();
+try{ db.enablePersistence({synchronizeTabs:true}).catch(()=>{}); }catch(e){}
+
+/* ---------- ユーティリティ ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=Number(String(v??"").replace(/[,¥円\s]/g,""));return isFinite(n)?n:0;};
+const yen=v=>Math.round(num(v)).toLocaleString("ja-JP")+"円";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,"0");
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+const monthKeyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1);
+function addMonthsKey(key,n){let[y,m]=key.split("-").map(Number);m+=n;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return y+"-"+pad(m);}
+function fmtDateTime(iso){if(!iso)return"—";const d=new Date(iso);if(isNaN(d))return String(iso);
+  return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+pad(d.getHours())+":"+pad(d.getMinutes());}
+function fmtDate(s){if(!s)return"—";const p=String(s).slice(0,10).split("-");return p.length===3?Number(p[1])+"/"+Number(p[2]):String(s);}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hide");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add("hide"),3400);}
+
+/* ---------- 状態 ---------- */
+function emptyState(){return{
+  version:1,
+  settings:{payday:25,cardLastImportAt:null},
+  accounts:[],fixedCosts:[],pocketItems:[],cardUsages:[],transactions:[],
+  wallet:{balance:0,updatedAt:null},
+  assets:{records:[],plan:{current:0,monthly:0,rate:5,years:20,withdrawMonthly:0,withdrawYears:30}}
+};}
+let state=emptyState();
+let user=null, unsub=null, saveTimer=null, lastAppliedAt="", applyingRemote=false;
+let curTab="fixed", fcPeriod=null, cardMonth=monthKeyOf(new Date());
+
+function normalizeState(s){
+  const base=emptyState(); if(!s||typeof s!=="object") return base;
+  const out={...base,...s};
+  out.settings={...base.settings,...(s.settings||{})};
+  out.wallet={...base.wallet,...(s.wallet||{})};
+  out.assets={records:Array.isArray(s.assets?.records)?s.assets.records:[],
+              plan:{...base.assets.plan,...(s.assets?.plan||{})}};
+  for(const k of["accounts","fixedCosts","pocketItems","cardUsages","transactions"])
+    out[k]=Array.isArray(s[k])?s[k]:[];
+  return out;
+}
+const mainAccount=()=>state.accounts.find(a=>a.kind==="main")||state.accounts[0]||null;
+/* 給料日基準の期間キー（期間開始月のYYYY-MM） */
+function periodKeyOf(date){
+  const pd=Math.min(28,Math.max(1,num(state.settings.payday)||25));
+  let y=date.getFullYear(),m=date.getMonth();
+  if(date.getDate()<pd){m--;if(m<0){m=11;y--;}}
+  return y+"-"+pad(m+1);
+}
+const currentPeriod=()=>periodKeyOf(new Date());
+function periodLabel(key){
+  const pd=Math.min(28,Math.max(1,num(state.settings.payday)||25));
+  const[y,m]=key.split("-").map(Number);
+  const end=new Date(y,m,pd-1); /* 翌月の給料日前日 */
+  return y+"年"+m+"月期（"+m+"/"+pd+"〜"+(end.getMonth()+1)+"/"+end.getDate()+"）";
+}
+const fixedOfPeriod=key=>state.fixedCosts.filter(f=>f.period===key)
+  .sort((a,b)=>(a.sortOrder??0)-(b.sortOrder??0));
+const unpaidFixedTotal=key=>fixedOfPeriod(key).filter(f=>!f.paid).reduce((s,f)=>s+num(f.amount),0);
+
+/* ---------- 同期（users/{uid}/spendino/state に全体を1ドキュメント） ---------- */
+const stateDoc=()=>db.collection("users").doc(user.uid).collection("spendino").doc("state");
+function setSyncLabel(t){$("syncState").textContent=t;}
+function save(){
+  if(!user||applyingRemote) return;
+  setSyncLabel("保存中…");
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    const at=new Date().toISOString(); lastAppliedAt=at;
+    try{
+      await stateDoc().set({state,updatedAt:at});
+      setSyncLabel("同期済み "+fmtDateTime(at).slice(5));
+    }catch(e){ setSyncLabel("保存エラー"); toast("保存できなかった: "+e.message); }
+  },700);
+}
+function mutate(fn){ fn(); render(); save(); }
+
+/* ---------- 認証（Recipinoと同じ方式） ---------- */
+(function initGis(){
+  if(!window.google||!google.accounts){setTimeout(initGis,300);return;}
+  google.accounts.id.initialize({
+    client_id:"678099181033-ds9oetiijscq0vcoq4q5id3oc6jsc7c0.apps.googleusercontent.com",
+    callback:r=>{
+      const cred=firebase.auth.GoogleAuthProvider.credential(r.credential);
+      auth.signInWithCredential(cred).catch(e=>toast("ログインできなかった: "+e.message));
+    }});
+  google.accounts.id.renderButton($("gisBtn"),{theme:"outline",size:"large",text:"signin_with",locale:"ja",width:280});
+})();
+auth.onAuthStateChanged(u=>{
+  user=u; if(unsub){unsub();unsub=null;}
+  $("loginView").classList.toggle("hide",!!u);
+  $("appView").classList.toggle("hide",!u);
+  $("tabbar").classList.toggle("hide",!u);
+  $("btnGear").classList.toggle("hide",!u);
+  if(!u){state=emptyState();setSyncLabel("");return;}
+  fcPeriod=currentPeriod();
+  setSyncLabel("読み込み中…");
+  unsub=stateDoc().onSnapshot(snap=>{
+    if(!snap.exists){
+      state=emptyState(); lastAppliedAt=new Date().toISOString();
+      stateDoc().set({state,updatedAt:lastAppliedAt}).catch(e=>toast("初期化エラー: "+e.message));
+      render(); setSyncLabel("同期済み"); return;
+    }
+    const d=snap.data()||{};
+    if(d.updatedAt&&d.updatedAt===lastAppliedAt) return; /* 自分の書き込み */
+    applyingRemote=true;
+    state=normalizeState(d.state); lastAppliedAt=d.updatedAt||"";
+    if(!fcPeriod) fcPeriod=currentPeriod();
+    render(); applyingRemote=false;
+    setSyncLabel("同期済み "+(d.updatedAt?fmtDateTime(d.updatedAt).slice(5):""));
+  },e=>{setSyncLabel("読み込みエラー");toast("読み込みエラー: "+e.message);});
+});
+$("btnGear").onclick=()=>switchTab("settings");
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function switchTab(t){
+  curTab=t;
+  for(const k of["fixed","pocket","accounts","card","assets","settings"])
+    $("tab-"+k).classList.toggle("hide",k!==t);
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  window.scrollTo(0,0); render();
+}
+function render(){
+  if(!user) return;
+  ({fixed:renderFixed,pocket:renderPocket,accounts:renderAccounts,
+    card:renderCard,assets:renderAssets,settings:renderSettings})[curTab]();
+}
+
+/* ---------- モーダルフォーム ---------- */
+function openSheet(html){$("sheet").innerHTML=html;$("modal").classList.remove("hide");$("modal").scrollTop=0;}
+function closeSheet(){$("modal").classList.add("hide");}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeSheet();});
+/* fields: [{key,label,type:text|number|date|select|checkbox,options:[{v,t}],value}] */
+function openForm(title,fields,onSave,onDelete){
+  openSheet('<div class="row"><button id="fCancel">← 戻る</button><span class="sp"></span>'+
+    (onDelete?'<button id="fDelete" class="danger">🗑 削除</button>':"")+
+    '<button id="fSave" class="pri">保存</button></div><h2>'+esc(title)+"</h2>"+
+    fields.map(f=>{
+      if(f.type==="select") return "<label>"+esc(f.label)+'</label><select id="ff_'+f.key+'">'+
+        f.options.map(o=>'<option value="'+esc(o.v)+'"'+(String(o.v)===String(f.value??"")?" selected":"")+">"+esc(o.t)+"</option>").join("")+"</select>";
+      if(f.type==="checkbox") return '<label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px">'+
+        '<input type="checkbox" id="ff_'+f.key+'" style="width:24px;height:24px"'+(f.value?" checked":"")+">"+esc(f.label)+"</label>";
+      return "<label>"+esc(f.label)+'</label><input id="ff_'+f.key+'" type="'+(f.type||"text")+'"'+
+        (f.type==="number"?' inputmode="numeric"':"")+' value="'+esc(f.value??"")+'" placeholder="'+esc(f.ph||"")+'">';
+    }).join(""));
+  $("fCancel").onclick=closeSheet;
+  if(onDelete) $("fDelete").onclick=()=>{if(confirm("削除する？")){closeSheet();onDelete();}};
+  $("fSave").onclick=()=>{
+    const v={};
+    for(const f of fields){
+      const el=$("ff_"+f.key);
+      v[f.key]=f.type==="checkbox"?el.checked:(f.type==="number"?num(el.value):el.value.trim());
+    }
+    if(onSave(v)!==false) closeSheet();
+  };
+  const first=$("sheet").querySelector("input,select"); if(first&&innerWidth>700) first.focus();
+}
+
+/* ---------- 固定費タブ ---------- */
+function renderFixed(){
+  if(!fcPeriod) fcPeriod=currentPeriod();
+  const main=mainAccount(), list=fixedOfPeriod(fcPeriod);
+  const unpaid=list.filter(f=>!f.paid), paid=list.filter(f=>f.paid);
+  const nextKey=addMonthsKey(fcPeriod,1), nextEmpty=fixedOfPeriod(nextKey).length===0;
+  const row=f=>
+    '<div class="item'+(f.paid?" paid":"")+'">'+
+    '<button class="check'+(f.paid?" on":"")+'" data-act="toggle" data-id="'+f.id+'" aria-label="支払い済み切替">✓</button>'+
+    '<div class="main"><div class="name">'+esc(f.name)+'</div>'+
+    (f.memo?'<div class="meta">'+esc(f.memo)+"</div>":"")+"</div>"+
+    '<div class="amt">'+yen(f.amount)+"</div>"+
+    '<div class="move"><button data-act="up" data-id="'+f.id+'">▲</button>'+
+    '<button data-act="down" data-id="'+f.id+'">▼</button></div>'+
+    '<button class="small" data-act="edit" data-id="'+f.id+'">編集</button></div>';
+  $("tab-fixed").innerHTML=
+    '<div class="navrow"><button class="iconbtn" id="fcPrev">◀</button>'+
+    '<div class="ttl">'+esc(periodLabel(fcPeriod))+"</div>"+
+    '<button class="iconbtn" id="fcNext">▶</button></div>'+
+    '<div class="card"><div class="line-row"><span>'+esc(main?main.name:"代表口座")+'の残高</span>'+
+    '<span class="v">'+(main?yen(main.balance):"未登録")+"</span></div>"+
+    '<div class="line-row"><span>未払い固定費</span><span class="v">'+yen(unpaidFixedTotal(fcPeriod))+"</span></div>"+
+    '<div class="mut">残高は口座タブで更新してね（ここは表示だけ）</div></div>'+
+    '<div class="card"><h2>固定費</h2>'+
+    (list.length?unpaid.map(row).join("")+paid.map(row).join("")
+      :'<p class="mut">この期間の固定費はまだないよ。</p>')+
+    '<div class="row" style="margin-top:12px"><button id="fcAdd" class="pri">＋ 固定費を追加</button>'+
+    (list.length&&nextEmpty?'<button id="fcCopy">次の期間へコピー</button>':"")+"</div>"+
+    (list.length&&nextEmpty?'<p class="mut">次の期間（'+esc(periodLabel(nextKey))+'）が空だよ。同じ固定費をコピーできるよ。</p>':"")+
+    "</div>";
+  $("fcPrev").onclick=()=>{fcPeriod=addMonthsKey(fcPeriod,-1);render();};
+  $("fcNext").onclick=()=>{fcPeriod=addMonthsKey(fcPeriod,1);render();};
+  $("fcAdd").onclick=()=>editFixed(null);
+  const cp=$("fcCopy");
+  if(cp) cp.onclick=()=>mutate(()=>{
+    fixedOfPeriod(fcPeriod).forEach((f,i)=>state.fixedCosts.push(
+      {...f,id:uid(),period:nextKey,paid:false,sortOrder:i}));
+    toast("次の期間へコピーしたよ");
+  });
+  $("tab-fixed").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+    const f=state.fixedCosts.find(x=>x.id===b.dataset.id); if(!f) return;
+    const act=b.dataset.act;
+    if(act==="edit") return editFixed(f);
+    if(act==="toggle"){
+      const turningPaid=!f.paid;
+      mutate(()=>{f.paid=turningPaid;});
+      if(turningPaid&&f.purposeAccountId){
+        const acc=state.accounts.find(a=>a.id===f.purposeAccountId);
+        if(acc&&confirm("「"+acc.name+"」に"+yen(f.amount)+"を足す？"))
+          mutate(()=>{acc.balance=num(acc.balance)+num(f.amount);acc.updatedAt=new Date().toISOString();});
+      }
+      return;
+    }
+    /* ▲▼ 並び替え（同じ支払い状態の中で入れ替え） */
+    const sibs=fixedOfPeriod(fcPeriod).filter(x=>!!x.paid===!!f.paid);
+    const i=sibs.indexOf(f), j=act==="up"?i-1:i+1;
+    if(j<0||j>=sibs.length) return;
+    mutate(()=>{const t=sibs[i].sortOrder;sibs[i].sortOrder=sibs[j].sortOrder;sibs[j].sortOrder=t;});
+  });
+}
+function editFixed(f){
+  const isNew=!f; f=f||{name:"",amount:"",memo:"",purposeAccountId:""};
+  const purposeOpts=[{v:"",t:"（なし）"},...state.accounts.filter(a=>a.kind==="purpose")
+    .map(a=>({v:a.id,t:a.name}))];
+  openForm(isNew?"固定費を追加":"固定費を編集",[
+    {key:"name",label:"項目名",value:f.name,ph:"家賃、電気代など"},
+    {key:"amount",label:"金額（円）",type:"number",value:f.amount},
+    {key:"memo",label:"メモ",value:f.memo||""},
+    {key:"purposeAccountId",label:"支払い済みにしたら足す目的別口座（任意）",type:"select",
+     options:purposeOpts,value:f.purposeAccountId||""}
+  ],v=>{
+    if(!v.name){toast("項目名を入れてね");return false;}
+    mutate(()=>{
+      if(isNew) state.fixedCosts.push({id:uid(),period:fcPeriod,paid:false,
+        sortOrder:fixedOfPeriod(fcPeriod).length,...v});
+      else Object.assign(f,v);
+    });
+  },isNew?null:()=>mutate(()=>{state.fixedCosts=state.fixedCosts.filter(x=>x.id!==f.id);}));
+}
+
+/* ---------- 小遣いタブ ---------- */
+function pocketCalc(){
+  const main=mainAccount(), period=currentPeriod();
+  const base=main?num(main.balance):0;
+  const unpaid=unpaidFixedTotal(period);
+  const since=main?.updatedAt||"";
+  const spentItems=state.pocketItems.filter(p=>p.kind!=="wallet"&&(!since||String(p.createdAt||"")>since));
+  const spent=spentItems.reduce((s,p)=>s+num(p.amount),0);
+  return{main,period,base,unpaid,spent,spentItems,since,left:base-unpaid-spent};
+}
+function walletCalc(){
+  const since=state.wallet.updatedAt||"";
+  const items=state.pocketItems.filter(p=>p.kind==="wallet"&&(!since||String(p.createdAt||"")>since));
+  const spent=items.reduce((s,p)=>s+num(p.amount),0);
+  return{since,items,spent,left:num(state.wallet.balance)-spent};
+}
+function pocketRow(p){
+  return '<div class="item"><div class="main"><div class="name">'+esc(p.name||"買い物")+'</div>'+
+    '<div class="meta">'+esc(fmtDateTime(p.createdAt))+"</div></div>"+
+    '<div class="amt">'+yen(p.amount)+"</div>"+
+    '<button class="small" data-pedit="'+p.id+'">編集</button></div>';
+}
+function renderPocket(){
+  const c=pocketCalc(), w=walletCalc();
+  const histBank=state.pocketItems.filter(p=>p.kind!=="wallet"&&c.since&&String(p.createdAt||"")<=c.since)
+    .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  const histWallet=state.pocketItems.filter(p=>p.kind==="wallet"&&w.since&&String(p.createdAt||"")<=w.since)
+    .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  const sorted=a=>[...a].sort((x,y)=>String(y.createdAt).localeCompare(String(x.createdAt)));
+  $("tab-pocket").innerHTML=
+    '<div class="card"><div class="mut">あと使えるお金（'+esc(periodLabel(c.period))+'）</div>'+
+    '<div class="big'+(c.left<0?" neg":"")+'">'+yen(c.left)+"</div>"+
+    '<div class="line-row"><span>'+esc(c.main?c.main.name:"代表口座")+'の残高</span><span class="v">'+yen(c.base)+"</span></div>"+
+    '<div class="line-row"><span>− 未払い固定費</span><span class="v">'+yen(c.unpaid)+"</span></div>"+
+    '<div class="line-row"><span>− 残高更新後に使った分</span><span class="v">'+yen(c.spent)+"</span></div>"+
+    '<div class="mut">残高の最終更新：'+esc(fmtDateTime(c.since))+'（口座タブで残高を入れ直すと、使った分は数え直しになるよ）</div></div>'+
+    '<div class="card"><h2>買ったものを記録</h2>'+
+    '<div class="addrow"><input id="pkName" placeholder="買ったもの（空欄でもOK）">'+
+    '<input id="pkAmt" type="number" inputmode="numeric" placeholder="金額">'+
+    '<button id="pkAdd" class="pri">記録</button></div>'+
+    (c.spentItems.length?sorted(c.spentItems).map(pocketRow).join("")
+      :'<p class="mut">残高更新後の記録はまだないよ。</p>')+
+    (histBank.length?'<details><summary>これまでの記録（'+histBank.length+'件・計算には含めない）</summary>'+
+      histBank.map(pocketRow).join("")+"</details>":"")+
+    "</div>"+
+    '<div class="card"><details id="walletBox"><summary style="color:var(--ink);font-weight:bold;font-size:17px">👛 財布</summary>'+
+    '<div class="mut" style="margin-top:6px">あと使える財布のお金</div>'+
+    '<div class="big'+(w.left<0?" neg":"")+'">'+yen(w.left)+"</div>"+
+    '<div class="line-row"><span>財布残高</span><span class="v">'+yen(state.wallet.balance)+"</span></div>"+
+    '<div class="line-row"><span>− 残高更新後に使った分</span><span class="v">'+yen(w.spent)+"</span></div>"+
+    '<div class="mut">財布残高の最終更新：'+esc(fmtDateTime(w.since))+"</div>"+
+    '<div class="addrow"><input id="wlBal" type="number" inputmode="numeric" placeholder="財布残高を入れ直す">'+
+    '<span></span><button id="wlBalSave">更新</button></div>'+
+    '<div class="addrow"><input id="wlName" placeholder="買ったもの（空欄でもOK）">'+
+    '<input id="wlAmt" type="number" inputmode="numeric" placeholder="金額">'+
+    '<button id="wlAdd" class="pri">記録</button></div>'+
+    (w.items.length?sorted(w.items).map(pocketRow).join(""):'<p class="mut">財布の記録はまだないよ。</p>')+
+    (histWallet.length?'<details><summary>これまでの記録（'+histWallet.length+'件・計算には含めない）</summary>'+
+      histWallet.map(pocketRow).join("")+"</details>":"")+
+    "</details></div>";
+  const addPocket=(kind,nameId,amtId)=>{
+    const amount=num($(amtId).value);
+    if(!amount){toast("金額を入れてね");return;}
+    mutate(()=>state.pocketItems.push({id:uid(),kind,
+      name:$(nameId).value.trim()||"買い物",amount,createdAt:new Date().toISOString()}));
+  };
+  $("pkAdd").onclick=()=>addPocket("bank","pkName","pkAmt");
+  $("wlAdd").onclick=()=>addPocket("wallet","wlName","wlAmt");
+  $("wlBalSave").onclick=()=>{
+    if($("wlBal").value===""){toast("財布残高を入れてね");return;}
+    mutate(()=>{state.wallet={balance:num($("wlBal").value),updatedAt:new Date().toISOString()};});
+    toast("財布残高を更新したよ");
+  };
+  $("tab-pocket").querySelectorAll("[data-pedit]").forEach(b=>b.onclick=()=>{
+    const p=state.pocketItems.find(x=>x.id===b.dataset.pedit); if(!p) return;
+    openForm("記録を編集",[
+      {key:"name",label:"買ったもの",value:p.name},
+      {key:"amount",label:"金額（円）",type:"number",value:p.amount}
+    ],v=>mutate(()=>Object.assign(p,v)),
+    ()=>mutate(()=>{state.pocketItems=state.pocketItems.filter(x=>x.id!==p.id);}));
+  });
+}
+
+/* ---------- 口座タブ ---------- */
+const KIND_LABEL={main:"代表口座",purpose:"目的別積立",other:"その他"};
+function isStale(a){
+  if(!a.updatedAt) return true;
+  return Date.now()-new Date(a.updatedAt).getTime()>14*24*3600*1000;
+}
+function renderAccounts(){
+  const sorted=[...state.accounts].sort((a,b)=>(a.sortOrder??0)-(b.sortOrder??0));
+  const sum=list=>list.filter(a=>!a.excludeFromTotal).reduce((s,a)=>s+num(a.balance),0);
+  const main=sorted.filter(a=>a.kind==="main"), purpose=sorted.filter(a=>a.kind==="purpose"),
+        other=sorted.filter(a=>a.kind!=="main"&&a.kind!=="purpose");
+  const row=a=>
+    '<div class="item"><div class="main"><div class="name">'+esc(a.name)+
+    (a.excludeFromTotal?' <span class="chip">合計に含めない</span>':"")+"</div>"+
+    '<div class="meta">最終更新 '+esc(fmtDateTime(a.updatedAt))+
+    (isStale(a)?' <span class="stale">⚠ 2週間以上未更新</span>':"")+"</div></div>"+
+    '<div class="amt">'+yen(a.balance)+"</div>"+
+    '<div class="move"><button data-aup="'+a.id+'">▲</button><button data-adown="'+a.id+'">▼</button></div>'+
+    '<button class="small" data-aedit="'+a.id+'">編集</button></div>';
+  const group=(title,list)=>list.length?
+    '<div class="card"><h2>'+title+'</h2>'+list.map(row).join("")+
+    '<div class="line-row"><span>小計（合計に含める分）</span><span class="v">'+yen(sum(list))+"</span></div></div>":"";
+  $("tab-accounts").innerHTML=
+    '<div class="grid2">'+
+    '<div class="stat"><div class="k">代表口座</div><div class="v">'+yen(sum(main))+"</div></div>"+
+    '<div class="stat"><div class="k">目的別積立</div><div class="v">'+yen(sum(purpose))+"</div></div>"+
+    '<div class="stat" style="grid-column:1/-1"><div class="k">全部の合計（ざっくり残高）</div><div class="v">'+yen(sum(sorted))+"</div></div></div>"+
+    group("代表口座",main)+group("目的別積立",purpose)+group("その他",other)+
+    (sorted.length?"":'<div class="card"><p class="mut">口座がまだないよ。「＋ 口座を追加」から代表口座を作ってね。Space版のデータは設定タブのJSON取り込みで移せるよ。</p></div>')+
+    '<div class="row" style="margin-top:12px"><button id="accAdd" class="pri">＋ 口座を追加</button></div>';
+  $("accAdd").onclick=()=>editAccount(null);
+  $("tab-accounts").querySelectorAll("[data-aedit]").forEach(b=>b.onclick=()=>{
+    const a=state.accounts.find(x=>x.id===b.dataset.aedit); if(a) editAccount(a);
+  });
+  const move=(id,dir)=>{
+    const list=[...state.accounts].sort((a,b)=>(a.sortOrder??0)-(b.sortOrder??0));
+    const i=list.findIndex(a=>a.id===id), j=i+dir;
+    if(i<0||j<0||j>=list.length) return;
+    mutate(()=>{list.forEach((a,k)=>a.sortOrder=k);
+      const t=list[i].sortOrder;list[i].sortOrder=list[j].sortOrder;list[j].sortOrder=t;});
+  };
+  $("tab-accounts").querySelectorAll("[data-aup]").forEach(b=>b.onclick=()=>move(b.dataset.aup,-1));
+  $("tab-accounts").querySelectorAll("[data-adown]").forEach(b=>b.onclick=()=>move(b.dataset.adown,1));
+}
+function editAccount(a){
+  const isNew=!a; a=a||{name:"",kind:state.accounts.length?"other":"main",balance:"",excludeFromTotal:false};
+  openForm(isNew?"口座を追加":"口座を編集",[
+    {key:"name",label:"口座名",value:a.name,ph:"○○銀行 - 代表口座 など"},
+    {key:"kind",label:"種類",type:"select",value:a.kind,
+     options:[{v:"main",t:"代表口座（小遣い計算の基準）"},{v:"purpose",t:"目的別積立"},{v:"other",t:"その他"}]},
+    {key:"balance",label:"残高（円）",type:"number",value:a.balance},
+    {key:"excludeFromTotal",label:"合計に含めない",type:"checkbox",value:!!a.excludeFromTotal}
+  ],v=>{
+    if(!v.name){toast("口座名を入れてね");return false;}
+    mutate(()=>{
+      if(v.kind==="main") state.accounts.forEach(x=>{if(x.kind==="main"&&x!==a)x.kind="other";});
+      if(isNew){
+        state.accounts.push({id:uid(),sortOrder:state.accounts.length,
+          updatedAt:new Date().toISOString(),...v});
+      }else{
+        const balChanged=num(a.balance)!==num(v.balance);
+        Object.assign(a,v);
+        if(balChanged) a.updatedAt=new Date().toISOString(); /* 残高不変の編集では基準を進めない */
+      }
+    });
+  },isNew?null:()=>mutate(()=>{state.accounts=state.accounts.filter(x=>x.id!==a.id);}));
+}
+
+/* ---------- クレカタブ ---------- */
+const isInvestment=u=>u.isInvestment||/投信|積立|NISA|イデコ|iDeCo/i.test((u.shop||"")+" "+(u.category||""));
+function renderCard(){
+  const list=state.cardUsages.filter(u=>String(u.date||"").slice(0,7)===cardMonth)
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const inv=list.filter(isInvestment), cons=list.filter(u=>!isInvestment(u));
+  const sum=a=>a.reduce((s,u)=>s+num(u.amount),0);
+  const[y,m]=cardMonth.split("-").map(Number);
+  $("tab-card").innerHTML=
+    '<div class="navrow"><button class="iconbtn" id="cdPrev">◀</button>'+
+    '<div class="ttl">'+y+"年"+m+'月</div><button class="iconbtn" id="cdNext">▶</button></div>'+
+    '<div class="card"><div class="mut">合計</div><div class="big">'+yen(sum(list))+"</div>"+
+    '<div class="line-row"><span>消費分</span><span class="v">'+yen(sum(cons))+"</span></div>"+
+    '<div class="line-row"><span>投信積立分</span><span class="v">'+yen(sum(inv))+"</span></div>"+
+    '<div class="mut">最終取り込み日：'+esc(state.settings.cardLastImportAt?fmtDateTime(state.settings.cardLastImportAt):"まだ取り込みなし")+"</div></div>"+
+    '<div class="card"><h2>利用明細</h2>'+
+    (list.length?list.map(u=>
+      '<div class="item"><div class="main"><div class="name">'+esc(u.shop||"(店名なし)")+
+      (isInvestment(u)?' <span class="chip">投信積立</span>':"")+"</div>"+
+      '<div class="meta">'+esc(fmtDate(u.date))+(u.card?" ・ "+esc(u.card):"")+"</div></div>"+
+      '<div class="amt">'+yen(u.amount)+"</div>"+
+      '<button class="small" data-cedit="'+u.id+'">編集</button></div>').join("")
+      :'<p class="mut">この月の明細はないよ。</p>')+
+    '<div class="row" style="margin-top:12px"><button id="cdAdd" class="pri">＋ 明細を追加</button></div></div>'+
+    '<p class="note">楽天カードの確定版メールからの取り込みは、たまに頼んでSpace版へ入れたあと、設定タブのJSON取り込みでこちらへ移す形だよ（重複は自動でスキップ）。</p>';
+  $("cdPrev").onclick=()=>{cardMonth=addMonthsKey(cardMonth,-1);render();};
+  $("cdNext").onclick=()=>{cardMonth=addMonthsKey(cardMonth,1);render();};
+  $("cdAdd").onclick=()=>editCardUsage(null);
+  $("tab-card").querySelectorAll("[data-cedit]").forEach(b=>b.onclick=()=>{
+    const u=state.cardUsages.find(x=>x.id===b.dataset.cedit); if(u) editCardUsage(u);
+  });
+}
+function editCardUsage(u){
+  const isNew=!u; u=u||{date:todayStr(),shop:"",amount:"",card:"",isInvestment:false};
+  openForm(isNew?"明細を追加":"明細を編集",[
+    {key:"date",label:"利用日",type:"date",value:String(u.date||todayStr()).slice(0,10)},
+    {key:"shop",label:"店名",value:u.shop},
+    {key:"amount",label:"金額（円）",type:"number",value:u.amount},
+    {key:"card",label:"カード名",value:u.card||""},
+    {key:"isInvestment",label:"投信積立として分ける",type:"checkbox",value:!!u.isInvestment}
+  ],v=>{
+    if(!v.shop&&!v.amount){toast("店名か金額を入れてね");return false;}
+    const dup=state.cardUsages.some(x=>x!==u&&String(x.date).slice(0,10)===v.date&&
+      x.shop===v.shop&&num(x.amount)===num(v.amount)&&(x.card||"")===(v.card||""));
+    if(dup&&!confirm("同じ利用日・店名・金額・カードの明細が既にあるよ。それでも登録する？")) return false;
+    mutate(()=>{ if(isNew) state.cardUsages.push({id:uid(),...v}); else Object.assign(u,v); });
+  },isNew?null:()=>mutate(()=>{state.cardUsages=state.cardUsages.filter(x=>x.id!==u.id);}));
+}
+
+/* ---------- 資産タブ ---------- */
+function renderAssets(){
+  const recs=[...state.assets.records].sort((a,b)=>String(b.month).localeCompare(String(a.month)));
+  const months=[...new Set(recs.map(r=>r.month))];
+  const plan=state.assets.plan;
+  /* 積立試算：毎月積立・年利複利 */
+  const r=num(plan.rate)/100/12, n=Math.round(num(plan.years)*12);
+  let fv=num(plan.current);
+  for(let i=0;i<n;i++) fv=fv*(1+r)+num(plan.monthly);
+  /* 取り崩し試算：開始資産＝積立試算の期間末合計、開始月＝終了月の翌月 */
+  const endMonth=addMonthsKey(monthKeyOf(new Date()),n);
+  const startMonth=addMonthsKey(endMonth,1);
+  let bal=fv, monthsLast=0; const wm=num(plan.withdrawMonthly);
+  if(wm>0){ while(bal>0&&monthsLast<1200){bal=bal*(1+r)-wm;monthsLast++;} }
+  $("tab-assets").innerHTML=
+    '<div class="card"><h2>月次の記録</h2>'+
+    (months.length?months.map(mo=>{
+      const rs=recs.filter(x=>x.month===mo);
+      return '<div class="line-row"><span><b>'+esc(mo)+'</b></span><span class="v">'+
+        yen(rs.reduce((s,x)=>s+num(x.amount),0))+"</span></div>"+
+        rs.map(x=>'<div class="item"><div class="main"><div class="name">'+esc(x.name||x.kind||"資産")+"</div></div>"+
+          '<div class="amt">'+yen(x.amount)+"</div>"+
+          '<button class="small" data-asedit="'+x.id+'">編集</button></div>').join("");
+    }).join(""):'<p class="mut">記録はまだないよ。JSON取り込みでSpace版から移せるよ。</p>')+
+    '<div class="row" style="margin-top:12px"><button id="asAdd" class="pri">＋ 記録を追加</button></div></div>'+
+    '<div class="card"><h2>つみたて試算</h2>'+
+    '<div class="line-row"><span>開始資産</span><span class="v">'+yen(plan.current)+"</span></div>"+
+    '<div class="line-row"><span>毎月積立</span><span class="v">'+yen(plan.monthly)+"</span></div>"+
+    '<div class="line-row"><span>想定利回り</span><span class="v">'+esc(plan.rate)+'%/年</span></div>'+
+    '<div class="line-row"><span>期間</span><span class="v">'+esc(plan.years)+'年（〜'+esc(endMonth)+'）</span></div>'+
+    '<div class="mut" style="margin-top:8px">期間末の見込み</div><div class="big">'+yen(fv)+"</div>"+
+    '<div class="row" style="margin-top:10px"><button id="planEdit">試算の設定を変える</button></div></div>'+
+    '<div class="card"><h2>取り崩し試算</h2>'+
+    '<div class="line-row"><span>開始資産（試算の期間末合計）</span><span class="v">'+yen(fv)+"</span></div>"+
+    '<div class="line-row"><span>開始月（試算終了月の翌月）</span><span class="v">'+esc(startMonth)+"</span></div>"+
+    '<div class="line-row"><span>毎月の取り崩し</span><span class="v">'+yen(wm)+"</span></div>"+
+    (wm>0?'<div class="line-row"><span>もつ期間の目安</span><span class="v">'+
+      (monthsLast>=1200?"100年以上":Math.floor(monthsLast/12)+"年"+(monthsLast%12)+"ヶ月")+"</span></div>"
+      :'<p class="mut">毎月の取り崩し額を設定すると、もつ期間の目安が出るよ。</p>')+
+    "</div>";
+  $("asAdd").onclick=()=>editAssetRecord(null);
+  $("tab-assets").querySelectorAll("[data-asedit]").forEach(b=>b.onclick=()=>{
+    const x=state.assets.records.find(r2=>r2.id===b.dataset.asedit); if(x) editAssetRecord(x);
+  });
+  $("planEdit").onclick=()=>{
+    openForm("試算の設定",[
+      {key:"current",label:"開始資産（円）",type:"number",value:plan.current},
+      {key:"monthly",label:"毎月積立（円）",type:"number",value:plan.monthly},
+      {key:"rate",label:"想定利回り（%/年）",type:"number",value:plan.rate},
+      {key:"years",label:"積立期間（年）",type:"number",value:plan.years},
+      {key:"withdrawMonthly",label:"取り崩し：毎月の額（円）",type:"number",value:plan.withdrawMonthly}
+    ],v=>mutate(()=>{state.assets.plan={...state.assets.plan,...v};}));
+  };
+}
+function editAssetRecord(x){
+  const isNew=!x; x=x||{month:monthKeyOf(new Date()),name:"",amount:""};
+  openForm(isNew?"資産の記録を追加":"資産の記録を編集",[
+    {key:"month",label:"月（YYYY-MM）",value:x.month,ph:"2026-12"},
+    {key:"name",label:"種類・名前",value:x.name||x.kind||"",ph:"NISA、iDeCo、銀行預金など"},
+    {key:"amount",label:"金額（円）",type:"number",value:x.amount}
+  ],v=>{
+    if(!/^\d{4}-\d{2}$/.test(v.month)){toast("月は YYYY-MM の形で入れてね");return false;}
+    mutate(()=>{
+      if(isNew) state.assets.records.push({id:uid(),...v});
+      else Object.assign(x,v);
+    });
+  },isNew?null:()=>mutate(()=>{state.assets.records=state.assets.records.filter(r=>r.id!==x.id);}));
+}
+
+/* ---------- 設定タブ ---------- */
+function renderSettings(){
+  $("tab-settings").innerHTML=
+    '<div class="card"><h2>設定</h2>'+
+    '<div class="line-row"><span>ログイン中</span><span class="v">'+esc(user?.email||user?.displayName||"")+"</span></div>"+
+    '<label>給料日の基準日（1〜28）</label>'+
+    '<div class="addrow" style="grid-template-columns:1fr auto"><input id="setPayday" type="number" inputmode="numeric" min="1" max="28" value="'+esc(state.settings.payday)+'">'+
+    '<button id="setPaydaySave" class="pri">保存</button></div>'+
+    '<p class="mut">固定費と小遣いの期間は、この日から次の給料日の前日までだよ。今の期間：'+esc(periodLabel(currentPeriod()))+"</p></div>"+
+    '<div class="card"><h2>データの移行・控え</h2>'+
+    '<p class="mut">Space版Spendinoの書き出しJSONを取り込めるよ。逆に、ここで書き出したJSONはSpace版へ戻す控えにも使えるよ。家計データはこのページ（GitHub）には含まれず、自分のFirestoreと、書き出したファイルの中だけにあるよ。</p>'+
+    '<div class="row"><button id="btnImport">📥 JSONを取り込む</button>'+
+    '<input id="fileImport" type="file" accept=".json,application/json" class="hide">'+
+    '<button id="btnExport">📤 JSONを書き出す</button></div>'+
+    '<div id="importLog" class="mut" style="margin-top:8px"></div>'+
+    '<div class="line-row" style="margin-top:10px"><span>口座</span><span class="v">'+state.accounts.length+"件</span></div>"+
+    '<div class="line-row"><span>固定費</span><span class="v">'+state.fixedCosts.length+"件</span></div>"+
+    '<div class="line-row"><span>小遣いの記録</span><span class="v">'+state.pocketItems.length+"件</span></div>"+
+    '<div class="line-row"><span>クレカ明細</span><span class="v">'+state.cardUsages.length+"件</span></div>"+
+    '<div class="line-row"><span>資産の記録</span><span class="v">'+state.assets.records.length+"件</span></div></div>"+
+    '<div class="card"><h2>アカウント</h2>'+
+    '<div class="row"><button id="btnLogout">ログアウト</button>'+
+    '<button id="btnReset" class="danger">データを全部消す</button></div>'+
+    '<p class="mut">「データを全部消す」は同期先のデータも消えるよ。消す前にJSONを書き出して控えを取ってね。</p></div>';
+  $("setPaydaySave").onclick=()=>{
+    const v=Math.min(28,Math.max(1,num($("setPayday").value)||25));
+    mutate(()=>{state.settings.payday=v;fcPeriod=currentPeriod();});
+    toast("給料日の基準日を"+v+"日にしたよ");
+  };
+  $("btnLogout").onclick=()=>auth.signOut();
+  $("btnReset").onclick=()=>{
+    if(!confirm("Spendinoのデータを全部消す？同期先からも消えるよ。")) return;
+    if(!confirm("本当に消す？先にJSONの控えは取った？")) return;
+    mutate(()=>{state=emptyState();fcPeriod=currentPeriod();});
+    toast("全部消したよ");
+  };
+  $("btnExport").onclick=exportJson;
+  $("btnImport").onclick=()=>$("fileImport").click();
+  $("fileImport").onchange=async e=>{
+    const f=e.target.files[0]; e.target.value="";
+    if(!f) return;
+    let j;
+    try{ j=JSON.parse(await f.text()); }
+    catch(err){ $("importLog").textContent="読み込めなかった: "+err.message; return; }
+    const incoming=mapImported(j);
+    const counts="口座"+incoming.accounts.length+"件 / 固定費"+incoming.fixedCosts.length+
+      "件 / 小遣い"+incoming.pocketItems.length+"件 / クレカ"+incoming.cardUsages.length+
+      "件 / 資産"+incoming.assets.records.length+"件";
+    openSheet("<h2>JSONを取り込む</h2><p>読み取れた内容："+esc(counts)+"</p>"+
+      '<p class="mut"><b>置き換え</b>：今のデータを全部、ファイルの内容にする（復元用）<br>'+
+      "<b>マージ</b>：今のデータに足す。同じもの（口座は名前、固定費は期間+名前+金額、クレカは利用日+店名+金額+カード、小遣いは日時+名前+金額）は重複としてスキップするよ。</p>"+
+      '<div class="row"><button id="impReplace" class="pri">置き換える</button>'+
+      '<button id="impMerge">マージする</button>'+
+      '<button id="impCancel">やめる</button></div>');
+    $("impCancel").onclick=closeSheet;
+    $("impReplace").onclick=()=>{closeSheet();mutate(()=>{state=normalizeState(incoming);fcPeriod=currentPeriod();});
+      toast("置き換えたよ");};
+    $("impMerge").onclick=()=>{closeSheet();const msg=mergeImported(incoming);render();save();
+      const el=$("importLog"); if(el) el.textContent=msg; toast(msg);};
+  };
+}
+function exportJson(){
+  const data={app:"spendino",version:1,exportedAt:new Date().toISOString(),
+    settings:state.settings,accounts:state.accounts,fixedCosts:state.fixedCosts,
+    pocketItems:state.pocketItems,wallet:state.wallet,cardUsages:state.cardUsages,
+    transactions:state.transactions,assets:state.assets};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="spendino-export-"+todayStr()+".json";
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("書き出したよ");
+}
+
+/* ---------- インポート（Space版書き出し・自前書き出しの両対応） ---------- */
+const pick=(o,keys)=>{for(const k of keys) if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="") return o[k]; return undefined;};
+const asArray=v=>Array.isArray(v)?v:[];
+function mapImported(j){
+  const root=(j&&typeof j==="object"&&j.data&&typeof j.data==="object"&&!j.accounts)?j.data:(j||{});
+  const now=new Date().toISOString();
+  const accounts=asArray(pick(root,["accounts","bankAccounts"])).map(a=>{
+    let kind=pick(a,["kind","type","category"])||"other";
+    if(/main|代表/.test(kind)||a.isMain||a.main) kind="main";
+    else if(/purpose|目的|積立/.test(kind)) kind="purpose";
+    else if(kind!=="main"&&kind!=="purpose") kind="other";
+    return{id:String(pick(a,["id"])||uid()),
+      name:String(pick(a,["name","title","label"])||"口座"),
+      kind,balance:num(pick(a,["balance","amount","value"])),
+      excludeFromTotal:!!pick(a,["excludeFromTotal","excluded","exclude"]),
+      sortOrder:num(pick(a,["sortOrder","order"])??0),
+      updatedAt:pick(a,["updatedAt","lastUpdatedAt","balanceUpdatedAt","updated_at"])||now};
+  });
+  if(accounts.length&&!accounts.some(a=>a.kind==="main")){
+    const mainName=pick(root.settings||{},["mainAccountName","mainAccount"]);
+    const hit=accounts.find(a=>mainName&&a.name===mainName)||
+      accounts.find(a=>/代表/.test(a.name));
+    if(hit) hit.kind="main";
+  }
+  const fixedCosts=asArray(pick(root,["fixedCosts","fixed_costs"])).map((f,i)=>{
+    let period=String(pick(f,["period","month","targetMonth"])||"").slice(0,7);
+    if(!/^\d{4}-\d{2}$/.test(period)) period=currentPeriod();
+    return{id:String(pick(f,["id"])||uid()),period,
+      name:String(pick(f,["name","title","label"])||"固定費"),
+      amount:num(pick(f,["amount","value","price"])),
+      paid:!!pick(f,["paid","isPaid","done"]),
+      memo:String(pick(f,["memo","note"])||""),
+      purposeAccountId:pick(f,["purposeAccountId"])||"",
+      sortOrder:num(pick(f,["sortOrder","order"])??i)};
+  });
+  const pocketItems=asArray(pick(root,["pocketItems","pocket_items","pocket"])).map(p=>{
+    let kind=pick(p,["kind","type"])||"bank";
+    kind=/wallet|財布/.test(kind)?"wallet":"bank";
+    const created=pick(p,["createdAt","created_at","date","datetime"])||now;
+    return{id:String(pick(p,["id"])||uid()),kind,
+      name:String(pick(p,["name","title","memo","item"])||"買い物"),
+      amount:num(pick(p,["amount","value","price"])),
+      createdAt:String(created).length<=10?String(created)+"T12:00:00.000Z":String(created)};
+  });
+  const cardUsages=asArray(pick(root,["cardUsages","card_usages","cardHistory"])).map(u=>({
+    id:String(pick(u,["id"])||uid()),
+    date:String(pick(u,["date","usedAt","usageDate","used_at"])||todayStr()).slice(0,10),
+    shop:String(pick(u,["shop","store","name","title"])||""),
+    amount:num(pick(u,["amount","value","price"])),
+    card:String(pick(u,["card","cardName","card_name"])||""),
+    category:String(pick(u,["category"])||""),
+    isInvestment:!!pick(u,["isInvestment","investment"])
+  }));
+  const w=root.wallet;
+  const wallet=(w&&typeof w==="object")
+    ?{balance:num(pick(w,["balance","amount"])),updatedAt:pick(w,["updatedAt","lastUpdatedAt"])||null}
+    :{balance:num(pick(root,["walletBalance"])),updatedAt:pick(root,["walletUpdatedAt"])||null};
+  const assetsIn=root.assets||{};
+  const records=asArray(Array.isArray(assetsIn)?assetsIn:assetsIn.records).map(r=>({
+    id:String(pick(r,["id"])||uid()),
+    month:String(pick(r,["month","date"])||monthKeyOf(new Date())).slice(0,7),
+    name:String(pick(r,["name","kind","type","label"])||"資産"),
+    amount:num(pick(r,["amount","value","balance"]))
+  }));
+  const planIn=(assetsIn&&!Array.isArray(assetsIn)&&assetsIn.plan)||root.assetPlan||{};
+  const settingsIn=root.settings||{};
+  return normalizeState({
+    version:1,
+    settings:{payday:Math.min(28,Math.max(1,num(pick(settingsIn,["payday","payDay","paydayDay"])||25))),
+      cardLastImportAt:pick(settingsIn,["cardLastImportAt","cardLastImportedAt"])||
+        (cardUsages.length?now:null)},
+    accounts,fixedCosts,pocketItems,cardUsages,
+    transactions:asArray(root.transactions),
+    wallet,
+    assets:{records,plan:{
+      current:num(pick(planIn,["current","startAssets","initial"])),
+      monthly:num(pick(planIn,["monthly","monthlyAmount"])),
+      rate:num(pick(planIn,["rate","returnRate"])??5),
+      years:num(pick(planIn,["years","periodYears"])??20),
+      withdrawMonthly:num(pick(planIn,["withdrawMonthly","withdrawalMonthly"])),
+      withdrawYears:num(pick(planIn,["withdrawYears"])??30)}}
+  });
+}
+function mergeImported(inc){
+  let added=0,skipped=0;
+  const accByName=new Map(state.accounts.map(a=>[a.name,a]));
+  for(const a of inc.accounts){
+    const ex=accByName.get(a.name);
+    if(ex){
+      if(String(a.updatedAt||"")>String(ex.updatedAt||"")){
+        ex.balance=a.balance;ex.updatedAt=a.updatedAt;ex.kind=a.kind;
+        ex.excludeFromTotal=a.excludeFromTotal;added++;
+      } else skipped++;
+    }else{state.accounts.push({...a,id:uid(),sortOrder:state.accounts.length});added++;}
+  }
+  if(state.accounts.filter(a=>a.kind==="main").length>1){
+    let seen=false;
+    for(const a of state.accounts) if(a.kind==="main"){if(seen)a.kind="other";seen=true;}
+  }
+  const fcKey=f=>f.period+"|"+f.name+"|"+num(f.amount);
+  const fcSeen=new Set(state.fixedCosts.map(fcKey));
+  for(const f of inc.fixedCosts){
+    if(fcSeen.has(fcKey(f))){skipped++;continue;}
+    state.fixedCosts.push({...f,id:uid()});fcSeen.add(fcKey(f));added++;
+  }
+  const pkKey=p=>p.kind+"|"+p.createdAt+"|"+p.name+"|"+num(p.amount);
+  const pkSeen=new Set(state.pocketItems.map(pkKey));
+  for(const p of inc.pocketItems){
+    if(pkSeen.has(pkKey(p))){skipped++;continue;}
+    state.pocketItems.push({...p,id:uid()});pkSeen.add(pkKey(p));added++;
+  }
+  const cdKey=u=>u.date+"|"+u.shop+"|"+num(u.amount)+"|"+(u.card||"");
+  const cdSeen=new Set(state.cardUsages.map(cdKey));
+  let cardAdded=0;
+  for(const u of inc.cardUsages){
+    if(cdSeen.has(cdKey(u))){skipped++;continue;}
+    state.cardUsages.push({...u,id:uid()});cdSeen.add(cdKey(u));added++;cardAdded++;
+  }
+  if(cardAdded) state.settings.cardLastImportAt=new Date().toISOString();
+  const asKey=r=>r.month+"|"+r.name+"|"+num(r.amount);
+  const asSeen=new Set(state.assets.records.map(asKey));
+  for(const r of inc.assets.records){
+    if(asSeen.has(asKey(r))){skipped++;continue;}
+    state.assets.records.push({...r,id:uid()});asSeen.add(asKey(r));added++;
+  }
+  if(!state.wallet.updatedAt&&inc.wallet.updatedAt) state.wallet=inc.wallet;
+  if(!state.transactions.length&&inc.transactions.length) state.transactions=inc.transactions;
+  return "マージ完了：追加・更新"+added+"件 / 重複スキップ"+skipped+"件";
+}
+switchTab("fixed");
+</script>
+</body>
+</html>

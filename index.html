@@ -15,74 +15,74 @@
 :root{color-scheme:dark;--bg:#14161a;--card:#1e2128;--card2:#262a33;--ink:#f2f3f5;--mut:#a7adb8;--acc:#e8762c;--accink:#fff;--line:#2c3038;--green:#3ecf6e;--red:#ff6b6b;--headerbg:rgba(20,22,26,.96);--chipbg:#2c3038;--toastbg:#f2f3f5;--toastink:#14161a}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
-header{position:sticky;top:0;background:var(--headerbg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 14px;z-index:5}
-h1{font-size:20px;margin:0;display:inline-block}h1 .sub{font-size:13px;color:var(--mut);font-weight:normal;margin-left:6px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
-button{font:inherit;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;color:var(--ink)}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+header{position:sticky;top:0;background:var(--headerbg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:6px 12px;z-index:5}
+h1{font-size:17px;margin:0;display:inline-block;white-space:nowrap}h1 .sub{font-size:12px;color:var(--mut);font-weight:normal;margin-left:6px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+button{font:inherit;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:5px 12px;min-height:34px;font-size:14px;cursor:pointer;color:var(--ink)}
 button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:bold}
 button.danger{color:var(--red)}
-button.small{padding:4px 12px;min-height:36px;font-size:14px}
-button.iconbtn{padding:6px 10px;min-height:40px;min-width:44px;font-size:18px}
+button.small{padding:2px 10px;min-height:30px;font-size:13px}
+button.iconbtn{padding:2px 8px;min-height:34px;min-width:38px;font-size:16px}
 button:active{transform:scale(.97)}
-main{max-width:760px;margin:0 auto;padding:12px 14px 110px}
-input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
-textarea{min-height:80px;line-height:1.5}
-label{display:block;font-size:14px;color:var(--mut);margin:14px 0 4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.card h2{font-size:17px;margin:0 0 8px}
-.big{font-size:34px;font-weight:bold;line-height:1.25;word-break:break-all}
-.big .yen{font-size:20px;color:var(--mut)}
-.mut{color:var(--mut);font-size:14px}
+main{max-width:760px;margin:0 auto;padding:6px 10px 84px}
+input,select,textarea{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:64px;line-height:1.5}
+label{display:block;font-size:13px;color:var(--mut);margin:9px 0 3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0}
+.card h2{font-size:15px;margin:0 0 4px}
+.big{font-size:28px;font-weight:bold;line-height:1.2;word-break:break-all}
+.big .yen{font-size:16px;color:var(--mut)}
+.mut{color:var(--mut);font-size:13px}
 .neg{color:var(--red)}
-.line-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
+.line-row{display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-size:14px}
 .line-row .v{font-weight:bold;white-space:nowrap}
-.item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:none}
 .item .main{flex:1;min-width:0}
-.item .name{font-size:16px;overflow-wrap:anywhere}
-.item .meta{font-size:13px;color:var(--mut)}
-.item .amt{font-weight:bold;font-size:17px;white-space:nowrap}
+.item .name{font-size:15px;overflow-wrap:anywhere}
+.item .meta{font-size:12px;color:var(--mut)}
+.item .amt{font-weight:bold;font-size:15px;white-space:nowrap}
 .item.paid{opacity:.45}
 .item.paid .name{text-decoration:line-through}
-.check{flex:none;width:34px;height:34px;min-width:34px;border-radius:50%;border:2px solid var(--mut);background:transparent;padding:0;min-height:34px;font-size:17px;color:transparent;line-height:1}
+.check{flex:none;width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid var(--mut);background:transparent;padding:0;min-height:26px;font-size:14px;color:transparent;line-height:1}
 .check.on{background:var(--green);border-color:var(--green);color:#0c2413;font-weight:bold}
 .move{flex:none;display:flex;flex-direction:column;gap:2px}
-.move button{padding:0 8px;min-height:24px;font-size:12px;border-radius:8px;line-height:1.4}
-.navrow{display:flex;align-items:center;gap:8px;margin:6px 0}
-.navrow .ttl{flex:1;text-align:center;font-weight:bold;font-size:17px}
-.addrow{display:grid;grid-template-columns:1fr 130px auto;gap:8px;margin-top:10px}
+.move button{padding:0 7px;min-height:18px;font-size:10px;border-radius:7px;line-height:1.2}
+.navrow{display:flex;align-items:center;gap:6px;margin:3px 0}
+.navrow .ttl{flex:1;text-align:center;font-weight:bold;font-size:15px}
+.addrow{display:grid;grid-template-columns:1fr 110px auto;gap:6px;margin-top:6px}
 .addrow input{min-width:0}
-details{margin-top:8px}
-summary{cursor:pointer;color:var(--mut);font-size:15px;padding:8px 0;min-height:40px}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--mut);font-size:14px;padding:4px 0;min-height:32px}
 .stale{color:#ffb84d;font-size:13px;font-weight:bold}
-.chip{display:inline-block;font-size:13px;background:var(--chipbg);border-radius:999px;padding:2px 10px;color:var(--mut)}
+.chip{display:inline-block;font-size:13px;background:var(--chipbg);border-radius:999px;padding:1px 8px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:var(--card2);border-radius:12px;padding:10px 12px}
+.stat{background:var(--card2);border-radius:10px;padding:6px 10px}
 .stat .k{font-size:13px;color:var(--mut)}
-.stat .v{font-size:20px;font-weight:bold;word-break:break-all}
+.stat .v{font-size:17px;font-weight:bold;word-break:break-all}
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#101216;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-#tabbar button{flex:1;background:none;border:none;border-radius:0;min-height:58px;padding:6px 0 8px;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-#tabbar button .ic{font-size:21px;line-height:1.15}
+#tabbar button{flex:1;background:none;border:none;border-radius:0;min-height:46px;padding:3px 0 4px;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#tabbar button .ic{font-size:18px;line-height:1.1}
 #tabbar button.on{color:var(--acc);font-weight:bold}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;overflow:auto;padding:14px}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:620px;margin:0 auto;padding:18px}
-.sheet h2{margin:4px 0 8px;font-size:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;overflow:auto;padding:10px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:620px;margin:0 auto;padding:12px 14px}
+.sheet h2{margin:2px 0 4px;font-size:17px}
 .hide{display:none!important}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--toastbg);color:var(--toastink);padding:10px 18px;border-radius:999px;z-index:30;font-size:15px;max-width:92vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:68px;transform:translateX(-50%);background:var(--toastbg);color:var(--toastink);padding:7px 14px;border-radius:999px;z-index:30;font-size:14px;max-width:92vw;text-align:center}
 .loginbox{text-align:center;padding:48px 16px}
 .loginbox .big-ic{font-size:56px}
-.note{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;margin:12px 0;color:var(--mut)}
+.note{border:1px dashed var(--line);border-radius:14px;padding:8px 10px;font-size:13px;line-height:1.55;margin:8px 0;color:var(--mut)}
 a{color:#ffa07a}
-@media(max-width:420px){.addrow{grid-template-columns:1fr 108px auto}.big{font-size:30px}}
+@media(max-width:420px){.addrow{grid-template-columns:1fr 96px auto}.big{font-size:26px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="row">
+  <div class="row" style="flex-wrap:nowrap">
     <h1>👛 Spendino<span class="sub">スペンディーノ</span></h1>
     <span class="sp"></span>
-    <span id="syncState" class="mut"></span>
+    <span id="syncState" class="mut" style="font-size:11px;white-space:nowrap"></span>
     <button id="btnGear" class="iconbtn hide" aria-label="設定">⚙️</button>
   </div>
 </header>
@@ -185,18 +185,27 @@ const unpaidFixedTotal=key=>fixedOfPeriod(key).filter(f=>!f.paid).reduce((s,f)=>
 /* ---------- 同期（users/{uid}/spendino/state に全体を1ドキュメント） ---------- */
 const stateDoc=()=>db.collection("users").doc(user.uid).collection("spendino").doc("state");
 function setSyncLabel(t){$("syncState").textContent=t;}
+let savePending=false;
+async function doSave(){
+  savePending=false; if(!user) return;
+  const at=new Date().toISOString(); lastAppliedAt=at;
+  try{
+    /* JSONを通して undefined を落とす（Firestoreはundefinedを保存できない） */
+    await stateDoc().set({state:JSON.parse(JSON.stringify(state)),updatedAt:at});
+    setSyncLabel("同期済み "+fmtDateTime(at).slice(5));
+  }catch(e){ setSyncLabel("保存エラー"); toast("保存できなかった: "+e.message); }
+}
 function save(){
   if(!user||applyingRemote) return;
   setSyncLabel("保存中…");
-  clearTimeout(saveTimer);
-  saveTimer=setTimeout(async()=>{
-    const at=new Date().toISOString(); lastAppliedAt=at;
-    try{
-      await stateDoc().set({state,updatedAt:at});
-      setSyncLabel("同期済み "+fmtDateTime(at).slice(5));
-    }catch(e){ setSyncLabel("保存エラー"); toast("保存できなかった: "+e.message); }
-  },700);
+  savePending=true; clearTimeout(saveTimer);
+  saveTimer=setTimeout(doSave,700);
 }
+/* 入力した直後にアプリを閉じても、保存待ちの分を送る */
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden"&&savePending){clearTimeout(saveTimer);doSave();}
+});
+window.addEventListener("pagehide",()=>{if(savePending){clearTimeout(saveTimer);doSave();}});
 function mutate(fn){ fn(); render(); save(); }
 
 /* ---------- 認証（Recipinoと同じ方式） ---------- */
@@ -221,6 +230,9 @@ auth.onAuthStateChanged(u=>{
   setSyncLabel("読み込み中…");
   unsub=stateDoc().onSnapshot(snap=>{
     if(!snap.exists){
+      /* 端末にキャッシュが無いままオフラインで開いたときの「存在しない」は本物ではない。
+         ここで空のデータを書き込むと、同期先の本物のデータを消してしまうので何もしない */
+      if(snap.metadata&&snap.metadata.fromCache){setSyncLabel("オフライン（接続待ち）");return;}
       state=emptyState(); lastAppliedAt=new Date().toISOString();
       stateDoc().set({state,updatedAt:lastAppliedAt}).catch(e=>toast("初期化エラー: "+e.message));
       render(); setSyncLabel("同期済み"); return;
@@ -287,13 +299,13 @@ function renderFixed(){
   const nextKey=addMonthsKey(fcPeriod,1), nextEmpty=fixedOfPeriod(nextKey).length===0;
   const row=f=>
     '<div class="item'+(f.paid?" paid":"")+'">'+
-    '<button class="check'+(f.paid?" on":"")+'" data-act="toggle" data-id="'+f.id+'" aria-label="支払い済み切替">✓</button>'+
+    '<button class="check'+(f.paid?" on":"")+'" data-act="toggle" data-id="'+esc(f.id)+'" aria-label="支払い済み切替">✓</button>'+
     '<div class="main"><div class="name">'+esc(f.name)+'</div>'+
     (f.memo?'<div class="meta">'+esc(f.memo)+"</div>":"")+"</div>"+
     '<div class="amt">'+yen(f.amount)+"</div>"+
-    '<div class="move"><button data-act="up" data-id="'+f.id+'">▲</button>'+
-    '<button data-act="down" data-id="'+f.id+'">▼</button></div>'+
-    '<button class="small" data-act="edit" data-id="'+f.id+'">編集</button></div>';
+    '<div class="move"><button data-act="up" data-id="'+esc(f.id)+'">▲</button>'+
+    '<button data-act="down" data-id="'+esc(f.id)+'">▼</button></div>'+
+    '<button class="small" data-act="edit" data-id="'+esc(f.id)+'">編集</button></div>';
   $("tab-fixed").innerHTML=
     '<div class="navrow"><button class="iconbtn" id="fcPrev">◀</button>'+
     '<div class="ttl">'+esc(periodLabel(fcPeriod))+"</div>"+
@@ -336,7 +348,9 @@ function renderFixed(){
     const sibs=fixedOfPeriod(fcPeriod).filter(x=>!!x.paid===!!f.paid);
     const i=sibs.indexOf(f), j=act==="up"?i-1:i+1;
     if(j<0||j>=sibs.length) return;
-    mutate(()=>{const t=sibs[i].sortOrder;sibs[i].sortOrder=sibs[j].sortOrder;sibs[j].sortOrder=t;});
+    /* 削除や追加で番号が重なっていても動くよう、まず並び順どおりに振り直してから入れ替える */
+    mutate(()=>{fixedOfPeriod(fcPeriod).forEach((x,k)=>{x.sortOrder=k;});
+      const t=sibs[i].sortOrder;sibs[i].sortOrder=sibs[j].sortOrder;sibs[j].sortOrder=t;});
   });
 }
 function editFixed(f){
@@ -379,7 +393,7 @@ function pocketRow(p){
   return '<div class="item"><div class="main"><div class="name">'+esc(p.name||"買い物")+'</div>'+
     '<div class="meta">'+esc(fmtDateTime(p.createdAt))+"</div></div>"+
     '<div class="amt">'+yen(p.amount)+"</div>"+
-    '<button class="small" data-pedit="'+p.id+'">編集</button></div>';
+    '<button class="small" data-pedit="'+esc(p.id)+'">編集</button></div>';
 }
 function renderPocket(){
   const c=pocketCalc(), w=walletCalc();
@@ -459,8 +473,8 @@ function renderAccounts(){
     '<div class="meta">最終更新 '+esc(fmtDateTime(a.updatedAt))+
     (isStale(a)?' <span class="stale">⚠ 2週間以上未更新</span>':"")+"</div></div>"+
     '<div class="amt">'+yen(a.balance)+"</div>"+
-    '<div class="move"><button data-aup="'+a.id+'">▲</button><button data-adown="'+a.id+'">▼</button></div>'+
-    '<button class="small" data-aedit="'+a.id+'">編集</button></div>';
+    '<div class="move"><button data-aup="'+esc(a.id)+'">▲</button><button data-adown="'+esc(a.id)+'">▼</button></div>'+
+    '<button class="small" data-aedit="'+esc(a.id)+'">編集</button></div>';
   const group=(title,list)=>list.length?
     '<div class="card"><h2>'+title+'</h2>'+list.map(row).join("")+
     '<div class="line-row"><span>小計（合計に含める分）</span><span class="v">'+yen(sum(list))+"</span></div></div>":"";
@@ -531,7 +545,7 @@ function renderCard(){
       (isInvestment(u)?' <span class="chip">投信積立</span>':"")+"</div>"+
       '<div class="meta">'+esc(fmtDate(u.date))+(u.card?" ・ "+esc(u.card):"")+"</div></div>"+
       '<div class="amt">'+yen(u.amount)+"</div>"+
-      '<button class="small" data-cedit="'+u.id+'">編集</button></div>').join("")
+      '<button class="small" data-cedit="'+esc(u.id)+'">編集</button></div>').join("")
       :'<p class="mut">この月の明細はないよ。</p>')+
     '<div class="row" style="margin-top:12px"><button id="cdAdd" class="pri">＋ 明細を追加</button></div></div>'+
     '<p class="note">楽天カードの確定版メールからの取り込みは、たまに頼んでSpace版へ入れたあと、設定タブのJSON取り込みでこちらへ移す形だよ（重複は自動でスキップ）。</p>';
@@ -581,7 +595,7 @@ function renderAssets(){
         yen(rs.reduce((s,x)=>s+num(x.amount),0))+"</span></div>"+
         rs.map(x=>'<div class="item"><div class="main"><div class="name">'+esc(x.name||x.kind||"資産")+"</div></div>"+
           '<div class="amt">'+yen(x.amount)+"</div>"+
-          '<button class="small" data-asedit="'+x.id+'">編集</button></div>').join("");
+          '<button class="small" data-asedit="'+esc(x.id)+'">編集</button></div>').join("");
     }).join(""):'<p class="mut">記録はまだないよ。JSON取り込みでSpace版から移せるよ。</p>')+
     '<div class="row" style="margin-top:12px"><button id="asAdd" class="pri">＋ 記録を追加</button></div></div>'+
     '<div class="card"><h2>つみたて試算</h2>'+

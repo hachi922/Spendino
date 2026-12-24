@@ -460,7 +460,8 @@ function renderPocket(){
 const KIND_LABEL={main:"代表口座",purpose:"目的別積立",other:"その他"};
 function isStale(a){
   if(!a.updatedAt) return true;
-  return Date.now()-new Date(a.updatedAt).getTime()>14*24*3600*1000;
+  const lim=new Date(); lim.setMonth(lim.getMonth()-2); /* 2か月より前 */
+  return new Date(a.updatedAt).getTime()<lim.getTime();
 }
 function renderAccounts(){
   const sorted=[...state.accounts].sort((a,b)=>(a.sortOrder??0)-(b.sortOrder??0));
@@ -471,7 +472,7 @@ function renderAccounts(){
     '<div class="item"><div class="main"><div class="name">'+esc(a.name)+
     (a.excludeFromTotal?' <span class="chip">合計に含めない</span>':"")+"</div>"+
     '<div class="meta">最終更新 '+esc(fmtDateTime(a.updatedAt))+
-    (isStale(a)?' <span class="stale">⚠ 2週間以上未更新</span>':"")+"</div></div>"+
+    (isStale(a)?' <span class="stale">⚠ 2か月以上未更新</span>':"")+"</div></div>"+
     '<div class="amt">'+yen(a.balance)+"</div>"+
     '<div class="move"><button data-aup="'+esc(a.id)+'">▲</button><button data-adown="'+esc(a.id)+'">▼</button></div>'+
     '<button class="small" data-aedit="'+esc(a.id)+'">編集</button></div>';

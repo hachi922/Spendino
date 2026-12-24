@@ -91,7 +91,6 @@ a{color:#ffa07a}
     <div class="big-ic">👛</div>
     <p>Googleログインすると、スマホとパソコンで<br>同じ家計データを同期して使えるよ。</p>
     <div id="gisBtn" style="display:flex;justify-content:center;min-height:44px"></div>
-    <button id="btnRedirectLogin" class="btn" style="margin-top:14px">ホーム画面のアイコンから開いたときはこちら</button>
     <p class="mut" style="margin-top:16px">家計データは自分のFirestoreにだけ保存され、<br>このページ（GitHub）には含まれません。</p>
   </div>
   <div id="appView" class="hide">
@@ -211,12 +210,7 @@ function mutate(fn){ fn(); render(); save(); }
     }});
   google.accounts.id.renderButton($("gisBtn"),{theme:"outline",size:"large",text:"signin_with",locale:"ja",width:280});
 })();
-/* ホーム画面アイコン（standalone）ではGISがorigin_mismatchになるため、リダイレクト方式を用意 */
-auth.getRedirectResult().catch(e=>toast("ログインできなかった: "+e.message));
-$("btnRedirectLogin").onclick=()=>{
-  const p=new firebase.auth.GoogleAuthProvider();
-  auth.signInWithRedirect(p).catch(e=>toast("ログインできなかった: "+e.message));
-};
+/* ホーム画面アイコンはmanifestでSafari起動にし、GISログインを通す（standaloneはorigin_mismatchになる） */
 auth.onAuthStateChanged(u=>{
   user=u; if(unsub){unsub();unsub=null;}
   $("loginView").classList.toggle("hide",!!u);

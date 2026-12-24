@@ -1,1 +1,1 @@
-{"background_color":"#14161a","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"name":"Spendino（スペンディーノ）","scope":"./","short_name":"Spendino","start_url":"./","theme_color":"#14161a"}
+{"background_color": "#14161a", "display": "browser", "icons": [{"purpose": "any", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "name": "Spendino（スペンディーノ）", "scope": "./", "short_name": "Spendino", "start_url": "./", "theme_color": "#14161a"}
